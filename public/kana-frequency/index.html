@@ -25,7 +25,7 @@
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/41117808/">Unveiling Lombard speech flavors（2025）</a>：10話者、11雑音レベル、2雑音種の比較</li>
 <li><a href="https://mmsrv.ninjal.ac.jp/hogendanwa_siryo/">国立国語研究所『方言談話資料』</a>：群馬を含む会話音声・文字化資料</li>
 <li><a href="https://www2.ninjal.ac.jp/past-publications/publication/catalogue/hogendanwa_siryo/">国立国語研究所『方言談話資料』解説</a>：採録期間、地域、話者構成</li>
-</ul><p class="hint">更新時点：2026年11月。論文の結果は要旨・本文の確認可能な範囲で記載。効果量や群馬県の語尾出現率は未計測のため推定値を掲載していません。音響モデルの散布図は実測結果ではありません。</p></section></main><script>
+</ul><p class="hint">更新時点：2026年11月。論文の結果は要旨・本文の確認可能な範囲で記載。効果量や群馬県の語尾出現率は未計測のため推定値を掲載していません。音響モデルの散布図は実測結果ではありません。</p></section><section class="panel" id="data-analysis"><h2>探索的データ分析：登録用例の音声特徴</h2><p class="hint">分析対象はこのページに登録した方言用例です。自然会話コーパスの出現頻度ではありません。アクセント項目や地域名を含むため、音声変化の例だけを別集計します。</p><div id="analysisSummary" class="controls"></div><h3>音声変化の登録例</h3><div class="tablewrap"><table><thead><tr><th>変化</th><th>登録例</th><th>登録件数</th><th>風適応仮説への意味</th></tr></thead><tbody id="analysisRows"></tbody></table></div><h3>語尾の音の長さを比較する</h3><p>下表は表記から機械的に数えた<strong>モーラ数</strong>であり、実際の発音時間（ms）ではありません。長音記号「ー」は1モーラ、撥音「ん」も1モーラとして数えます。「べえ」の「え」は長母音として2モーラと扱います。</p><div class="tablewrap"><table><thead><tr><th>語尾例</th><th>読み（分析用）</th><th>モーラ数</th><th>長母音を含む</th><th>注意</th></tr></thead><tbody id="endingRows"></tbody></table></div><h3>このデータから言えること</h3><p>語尾の表記に長母音が含まれる例は確認できます。しかし、群馬弁の自然発話で長音が多いか、実際に長く発声されるか、風雑音下で認識率が高いかは、この用例集合だけでは判定できません。語尾が長いことは、音響的な強さやF1・F2の高さを意味しません。</p><p class="hint">次の実測：群馬・長野・山形の文字化テキストから発話末の音節を抽出し、母数を揃えた頻度を計算。音声のアラインメントから語尾の持続時間（ms）を測る。出典：<a href="https://mmsrv.ninjal.ac.jp/hogendanwa_siryo/">国立国語研究所『方言談話資料』</a>。現段階では原音声の取得・計測は未実施。</p></section></main><script>
 const V={a:[800,1300],i:[300,2200],u:[350,1400],e:[500,1900],o:[500,900]};
 const groups=[["あいうえお","aiueo","母音",""],["かきくけこ","aiueo","破裂音","500–8000"],["さしすせそ","aiueo","摩擦音","2000–10000"],["たちつてと","aiueo","破裂・破擦音","2000–10000"],["なにぬねの","aiueo","鼻音","200–3000"],["はひふへほ","aiueo","摩擦音","500–8000"],["まみむめも","aiueo","鼻音","200–3000"],["やゆよ","auo","接近音","300–3000"],["らりるれろ","aiueo","弾き音","200–5000"],["わを","ao","接近音・母音","200–3000"],["ん","","鼻音","200–3000"]];
 const data=[];for(let gi=0;gi<groups.length;gi++){const [chars,keys,type,band]=groups[gi];[...chars].forEach((k,i)=>data.push({k,key:keys[i]||null,type:k==="を"?"母音":type,band:k==="を"?"—":band,gi}))}
@@ -69,4 +69,15 @@ const dialect=[
 ];
 const dialectBody=document.querySelector("#dialectBody");dialect.forEach(r=>{const tr=document.createElement("tr");r.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});dialectBody.append(tr)});
 function filterDialect(){const q=document.querySelector("#dialectSearch").value.trim().toLowerCase(),cat=document.querySelector("#dialectType").value;let count=0;[...dialectBody.children].forEach((tr,i)=>{const visible=(!cat||dialect[i][2]===cat)&&dialect[i].join(" ").toLowerCase().includes(q);tr.hidden=!visible;if(visible)count++});document.querySelector("#dialectCount").textContent=count+"件"}document.querySelector("#dialectSearch").oninput=filterDialect;document.querySelector("#dialectType").onchange=filterDialect;filterDialect();
+
+// Descriptive statistics of the curated examples; not corpus frequencies.
+const analysisCategories=[
+{label:"母音融合・長音化",examples:["サミー","ケール"],note:"長母音を含む例。実時間は未測定"},
+{label:"促音挿入",examples:["こまっかい"],note:"子音前の閉鎖区間を含む例"},
+{label:"撥音挿入・撥音化",examples:["おんなじ","くんな"],note:"鼻音が増える例。高域化を意味しない"}
+];
+const summary=document.querySelector("#analysisSummary");const counts=[["登録された全項目",dialect.length],["音声変化に分類された項目",dialect.filter(r=>r[2]==="音声変化").length],["語尾・文法に分類された項目",dialect.filter(r=>r[2]==="語尾・文法").length]];counts.forEach(([label,n])=>{const d=document.createElement("div");d.className="panel";d.style.margin="0";d.innerHTML="<strong>"+n+"</strong><div class='hint'>"+label+"</div>";summary.append(d)});
+const ar=document.querySelector("#analysisRows");analysisCategories.forEach(x=>{const tr=document.createElement("tr");[x.label,x.examples.join("、"),String(x.examples.length),x.note].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});ar.append(tr)});
+const endings=[["べえ","べえ",2,"あり","推量・勧誘など"],["だんべえ","だんべえ",4,"あり","地域・話者により実現が変わる"],["さー","さー",2,"あり","間助詞としても使用"],["なん","なん",2,"なし","撥音を含む"],["きゃー","きゃー",2,"あり","拗音「きゃ」は1モーラ"],["ねえ","ねえ",2,"あり","他地域にも広く分布"]];
+const er=document.querySelector("#endingRows");endings.forEach(r=>{const tr=document.createElement("tr");r.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});er.append(tr)});
 </script></body></html>
