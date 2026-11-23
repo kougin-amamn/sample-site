@@ -82,6 +82,6 @@ const endings=[["べえ","べえ",2,"あり","推量・勧誘など"],["だん�
 const er=document.querySelector("#endingRows");endings.forEach(r=>{const tr=document.createElement("tr");r.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});er.append(tr)});
 
 // Direct counts from user-supplied S0010_10.zip, scenes (5)-(8), dialect utterance fields.
-const corpus=[["青森",101,400,5,4,0,2,0],["群馬",105,436,47,17,6,9,17],["千葉",59,241,20,2,0,2,4],["新潟",108,349,51,1,3,0,0],["長野",71,365,13,1,0,0,5],["静岡",79,262,10,5,0,1,1],["愛知",58,221,18,1,0,0,2],["福井",66,226,4,2,0,0,5],["奈良",60,271,2,3,0,0,7],["鳥取",92,497,8,15,0,0,5],["島根",54,275,7,1,0,0,3],["愛媛",61,279,0,3,0,0,2],["高知",69,312,38,0,0,0,3],["長崎",48,136,6,6,0,0,2]];
+const corpus=[["青森",101,315,5,4,0,2,0],["群馬",105,436,47,17,6,9,17],["千葉",59,241,20,2,0,2,4],["新潟",108,349,51,1,3,0,0],["長野",71,365,13,1,0,0,5],["静岡",79,262,10,5,0,1,1],["愛知",58,221,18,1,0,0,2],["福井",66,226,4,2,0,0,5],["奈良",60,271,0,3,0,0,9],["鳥取",92,497,8,15,0,0,5],["島根",54,275,7,1,0,0,3],["愛媛",61,279,0,3,0,0,2],["高知",69,312,38,0,0,0,3],["長崎",48,136,6,6,0,0,2]];
 const cr=document.querySelector("#corpusRows");corpus.forEach(row=>{const tr=document.createElement("tr");if(row[0]==="群馬")tr.className="active";row.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});cr.append(tr)});
 </script></body></html>
