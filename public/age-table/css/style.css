@@ -1,0 +1,382 @@
+/* 年齢早見表の見た目。文字と背景のコントラスト比は 7:1 前後を目安にしている */
+:root {
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --text: #1c1d22;
+  --sub: #555a66;
+  --line: #e2e0da;
+  --accent: #1b3a6b;
+  --accent-fg: #ffffff;
+  --ok: #0b6b3a;
+  --ng: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171c;
+    --panel: #1e2128;
+    --text: #f0f1f4;
+    --sub: #b4b9c4;
+    --line: #333844;
+    --accent: #9cb8ff;
+    --accent-fg: #10131a;
+    --ok: #6fd69c;
+    --ng: #ff8a80;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Hiragino Sans',
+    'Noto Sans JP',
+    sans-serif;
+  line-height: 1.7;
+}
+.head,
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.head {
+  padding-top: 18px;
+}
+.back {
+  color: var(--sub);
+  font-size: 13px;
+  text-decoration: none;
+}
+.back:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+.head h1 {
+  margin: 6px 0 2px;
+  font-size: 26px;
+}
+.head p {
+  margin: 0 0 10px;
+  color: var(--sub);
+}
+.toc {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px max(20px, calc((100vw - 1100px) / 2 + 20px));
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.toc a {
+  flex: none;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+}
+.toc a:hover,
+.toc a:focus-visible {
+  border-color: var(--accent);
+}
+.status {
+  color: var(--sub);
+}
+.sec {
+  scroll-margin-top: 64px;
+  padding: 26px 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+.sec h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+.sec h3 {
+  margin: 22px 0 8px;
+  font-size: 17px;
+}
+.note {
+  color: var(--sub);
+  font-size: 14px;
+}
+.cards,
+.general {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.card {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.card h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+.card p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* 表 */
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  font-size: 14px;
+}
+caption {
+  caption-side: bottom;
+  padding-top: 6px;
+  color: var(--sub);
+  font-size: 12px;
+  text-align: left;
+}
+th,
+td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  background: var(--bg);
+  font-size: 13px;
+}
+.types tbody th {
+  white-space: nowrap;
+}
+
+/* ボタン */
+.p-try {
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.p-try:hover {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* 基準日 */
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.base-now {
+  margin: 0;
+}
+.base-now b {
+  font-size: 18px;
+}
+.base-ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+input[type='date'] {
+  margin-left: 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+/* 早見表 */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  color: var(--sub);
+  font-size: 13px;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lg {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  border-radius: 3px;
+}
+.lg-now {
+  background: var(--now);
+  outline: 2px solid var(--accent);
+}
+.lg-eto {
+  color: var(--eto);
+}
+:root {
+  --now: #fff1c2;
+  --era: #f1eee6;
+  --eto: #b3261e;
+  --gj-bg: #f7e3e6;
+  --gj-fg: #8a1430;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --now: #4a3d12;
+    --era: #262a33;
+    --eto: #ff8a80;
+    --gj-bg: #4a2029;
+    --gj-fg: #ffc2cd;
+  }
+}
+.age-tables {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.age-table {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.age-table th,
+.age-table td {
+  padding: 3px 8px;
+  border-width: 0 0 1px;
+  border-style: dotted;
+}
+.age-table thead th {
+  border-bottom: 2px solid var(--line);
+  border-style: solid;
+  text-align: center;
+}
+.age-table td.num {
+  text-align: right;
+}
+.age-table .ey {
+  background: var(--era);
+  color: var(--sub);
+}
+.era-row th {
+  padding-top: 8px;
+  background: var(--panel);
+  color: var(--ng);
+  font-size: 14px;
+}
+.age-table .age {
+  white-space: nowrap;
+}
+.age b {
+  color: var(--accent);
+  font-size: 17px;
+}
+.age-table .eto {
+  text-align: center;
+  letter-spacing: 0.1em;
+}
+.age-table .eto.mine {
+  color: var(--eto);
+  font-weight: 700;
+}
+.age-table .eto.mine::before {
+  content: '●';
+  margin-right: 2px;
+  font-size: 9px;
+  vertical-align: middle;
+}
+.age-table tr.now td {
+  background: var(--now);
+}
+.age-table tr.now td:first-child {
+  box-shadow: inset 3px 0 var(--accent);
+}
+.gj {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--gj-bg);
+  color: var(--gj-fg);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+  vertical-align: 2px;
+}
+
+/* 生年月日から調べる */
+.lk-in {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+.lk-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.lk-list dt {
+  color: var(--sub);
+  font-size: 13px;
+}
+.lk-list dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* 賀寿と干支 */
+.gj-table td.num {
+  white-space: nowrap;
+}
+.gj-table th {
+  white-space: nowrap;
+}
+.eto-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.eto-wrap caption {
+  caption-side: top;
+  padding: 0 0 4px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+.eto-wrap th {
+  width: 3em;
+  text-align: center;
+}

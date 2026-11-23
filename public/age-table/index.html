@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>年齢早見表</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="head">
+      <a class="back" href="../">← サンプル一覧</a>
+      <h1>年齢早見表</h1>
+      <p id="intro"></p>
+    </header>
+
+    <nav class="toc" aria-label="目次">
+      <a href="#table">早見表</a>
+      <a href="#lookup">生年月日から調べる</a>
+      <a href="#gaju">長寿のお祝い</a>
+      <a href="#eto">十干と十二支</a>
+    </nav>
+
+    <main class="main">
+      <p id="status" class="status">読み込んでいます…</p>
+
+      <div id="base" class="base" hidden>
+        <p class="base-now"><b id="baseLabel"></b> 時点の年齢です</p>
+        <div class="base-ctrl">
+          <label
+            >基準日
+            <input type="date" id="baseDate" />
+          </label>
+          <button type="button" id="baseToday" class="p-try">今日に戻す</button>
+        </div>
+      </div>
+
+      <section id="table" class="sec" hidden>
+        <h2>早見表</h2>
+        <ul class="legend">
+          <li><span class="lg lg-now"></span>今年生まれ</li>
+          <li><span class="lg-eto">●</span>今年の干支(年男・年女)</li>
+          <li><span class="gj">米寿</span>今年が長寿のお祝いの年(数え年)</li>
+        </ul>
+        <div id="ageTables" class="age-tables"></div>
+        <p id="tableNote" class="note"></p>
+      </section>
+
+      <section id="lookup" class="sec" hidden>
+        <h2>生年月日から調べる</h2>
+        <label class="lk-in"
+          >生年月日
+          <input type="date" id="birth" min="1900-01-01" />
+        </label>
+        <div id="lkOut" class="lk-out" aria-live="polite"></div>
+      </section>
+
+      <section id="gaju" class="sec" hidden>
+        <h2>長寿のお祝い(賀寿)</h2>
+        <div class="table-wrap">
+          <table class="gj-table">
+            <thead>
+              <tr>
+                <th scope="col">名前</th>
+                <th scope="col">数え年</th>
+                <th scope="col">満年齢</th>
+                <th scope="col">今年お祝いの人</th>
+                <th scope="col">由来</th>
+              </tr>
+            </thead>
+            <tbody id="gjBody"></tbody>
+          </table>
+        </div>
+        <p id="gjNote" class="note"></p>
+      </section>
+
+      <section id="eto" class="sec" hidden>
+        <h2>十干と十二支</h2>
+        <p class="note">
+          干支(えと)は十干と十二支の組み合わせで、60 年でひと回りします。西暦から 4 を引き、10
+          で割った余りが十干、12 で割った余りが十二支の順番になります。
+        </p>
+        <div class="eto-wrap">
+          <div class="table-wrap">
+            <table>
+              <caption>
+                十干
+              </caption>
+              <tbody id="stemBody"></tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption>
+                十二支
+              </caption>
+              <tbody id="branchBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/calc.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
