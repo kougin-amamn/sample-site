@@ -18,11 +18,11 @@
   {
     "slug": "canvas-effects",
     "title": "Canvas の自然現象",
-    "desc": "波・波紋・炎・雨・カミナリ・雪・花火を canvas と JavaScript だけで描いたエフェクト集です。タップやなぞる操作に反応するものもあります。",
+    "desc": "波・波紋・炎・雨・カミナリ・雪・花火・オーロラを canvas と JavaScript だけで描いたエフェクト集です。タップやなぞる操作に反応するものもあります。",
     "tags": [
       "Canvas",
       "アニメーション",
-      "7 種類"
+      "8 種類"
     ],
     "thumbs": [
       "canvas-effects/thumbs/waves.jpg",
