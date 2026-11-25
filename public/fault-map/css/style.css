@@ -1,0 +1,229 @@
+/* 活断層マップの見た目。ほかのサンプルと同じ配色で、地図は OpenFreeMap の淡い地図(positron)を使う */
+:root {
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --text: #1c1d22;
+  --sub: #555a66;
+  --line: #e2e0da;
+  --accent: #1b3a6b;
+  --accent-fg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171c;
+    --panel: #1e2128;
+    --text: #f0f1f4;
+    --sub: #b4b9c4;
+    --line: #333844;
+    --accent: #9cb8ff;
+    --accent-fg: #10131a;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Hiragino Sans',
+    'Noto Sans JP',
+    sans-serif;
+  line-height: 1.7;
+}
+.head,
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.head {
+  padding-top: 18px;
+}
+.back {
+  color: var(--sub);
+  font-size: 13px;
+  text-decoration: none;
+}
+.back:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+.head h1 {
+  margin: 6px 0 2px;
+  font-size: 26px;
+}
+.head p {
+  margin: 0 0 12px;
+  color: var(--sub);
+}
+
+/* 地図と一覧。狭い画面では縦に、広い画面では横に並べる */
+.layout {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 32px;
+}
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+  }
+  .side {
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+  }
+  .map-wrap {
+    position: sticky;
+    top: 20px;
+  }
+}
+.map-wrap {
+  position: relative;
+}
+.map {
+  height: 62vh;
+  min-height: 360px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+@media (min-width: 900px) {
+  .map {
+    height: calc(100vh - 40px);
+  }
+}
+.status {
+  position: absolute;
+  inset: 12px 12px auto;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--sub);
+  font-size: 14px;
+}
+
+/* 絞り込み */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.chip[aria-pressed='false'] {
+  color: var(--sub);
+  opacity: 0.6;
+}
+.swatch {
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--c);
+}
+
+/* 一覧 */
+.list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--c);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.item:hover,
+.item:focus-visible {
+  border-color: var(--c);
+}
+.item[aria-current='true'] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.item b {
+  display: block;
+  font-size: 15px;
+}
+.item small {
+  display: block;
+  color: var(--sub);
+  font-size: 12px;
+}
+.item .q {
+  color: var(--text);
+  font-size: 13px;
+}
+.note {
+  color: var(--sub);
+  font-size: 13px;
+}
+.links-h {
+  margin: 16px 0 4px;
+  font-size: 16px;
+}
+.links {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 14px;
+}
+.links a {
+  color: var(--accent);
+}
+
+/* 地図の吹き出し */
+.maplibregl-popup-content {
+  max-width: 280px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #1c1d22;
+  font-family: inherit;
+  line-height: 1.6;
+}
+.pop h3 {
+  margin: 0 0 2px;
+  font-size: 15px;
+}
+.pop .area {
+  margin: 0;
+  color: #555a66;
+  font-size: 12px;
+}
+.pop .q {
+  margin: 6px 0 0;
+  color: #b3261e;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pop p {
+  margin: 6px 0 0;
+  font-size: 13px;
+}

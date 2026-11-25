@@ -162,5 +162,17 @@
       "postal-code/thumbs/number.svg",
       "postal-code/thumbs/letter.svg"
     ]
+  },
+  {
+    "slug": "fault-map",
+    "title": "活断層マップ",
+    "desc": "日本の主な活断層帯 15 か所を、MapLibre GL JS と OpenFreeMap の地図に描きました。大きな地震を起こした断層・大きな断層帯・都市の近くの断層で色分けし、線や一覧を押すと場所と過去の地震を表示します。地図は API キーなしで使えます。",
+    "tags": ["MapLibre", "OpenFreeMap", "JSON", "地図"],
+    "thumbs": [
+      "fault-map/thumbs/map.svg",
+      "fault-map/thumbs/offset.svg",
+      "fault-map/thumbs/pin.svg",
+      "fault-map/thumbs/legend.svg"
+    ]
   }
 ]
