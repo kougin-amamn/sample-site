@@ -138,5 +138,17 @@
       "file-convert/thumbs/music.svg",
       "file-convert/thumbs/lock.svg"
     ]
+  },
+  {
+    "slug": "area-code",
+    "title": "市外局番と地方",
+    "desc": "固定電話の市外局番を、0 のあとの 1 桁目ごとに地方別に整理しました。番号や都市名で探せて、番号を入れるとどの地域か答えます。覚えるコツと、携帯・フリーダイヤルなど地域と関係ない番号の表つきです。",
+    "tags": ["JSON", "電話", "地理", "109 件"],
+    "thumbs": [
+      "area-code/thumbs/regions.svg",
+      "area-code/thumbs/tokyo.svg",
+      "area-code/thumbs/number.svg",
+      "area-code/thumbs/phone.svg"
+    ]
   }
 ]
