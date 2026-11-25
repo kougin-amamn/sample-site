@@ -150,5 +150,17 @@
       "area-code/thumbs/number.svg",
       "area-code/thumbs/phone.svg"
     ]
+  },
+  {
+    "slug": "postal-code",
+    "title": "郵便番号と地方",
+    "desc": "郵便番号を最初の 1 桁ごとに地方別に整理しました。東京の 1 から西へ進み、9 で日本海側を北へ戻る番号の並び方を、都道府県ごとの上 3 桁の範囲と市外局番の先頭と見比べられます。番号を入れるとどの都道府県か答えます。",
+    "tags": ["JSON", "郵便", "地理", "47 都道府県"],
+    "thumbs": [
+      "postal-code/thumbs/regions.svg",
+      "postal-code/thumbs/mark.svg",
+      "postal-code/thumbs/number.svg",
+      "postal-code/thumbs/letter.svg"
+    ]
   }
 ]
