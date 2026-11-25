@@ -174,5 +174,17 @@
       "fault-map/thumbs/pin.svg",
       "fault-map/thumbs/legend.svg"
     ]
+  },
+  {
+    "slug": "free-maps",
+    "title": "無料で使える地図くらべ",
+    "desc": "地理院タイル(標準地図・淡色地図・航空写真・陰影起伏図)、OpenStreetMap、OpenFreeMap(MapLibre GL JS)、Google マップの埋め込みを、同じ場所で切り替えて見比べられます。どれも API キーなしで使える地図で、使う部品や条件のちがいを表にしました。",
+    "tags": ["地図", "Leaflet", "MapLibre", "JSON"],
+    "thumbs": [
+      "free-maps/thumbs/std.svg",
+      "free-maps/thumbs/pale.svg",
+      "free-maps/thumbs/photo.svg",
+      "free-maps/thumbs/hillshade.svg"
+    ]
   }
 ]

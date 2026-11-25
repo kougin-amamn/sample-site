@@ -1,0 +1,199 @@
+/* 無料で使える地図くらべの見た目。ほかのサンプルと同じ配色にしている */
+:root {
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --text: #1c1d22;
+  --sub: #555a66;
+  --line: #e2e0da;
+  --accent: #1b3a6b;
+  --accent-fg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171c;
+    --panel: #1e2128;
+    --text: #f0f1f4;
+    --sub: #b4b9c4;
+    --line: #333844;
+    --accent: #9cb8ff;
+    --accent-fg: #10131a;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Hiragino Sans',
+    'Noto Sans JP',
+    sans-serif;
+  line-height: 1.7;
+}
+.head,
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.head {
+  padding-top: 18px;
+}
+.back {
+  color: var(--sub);
+  font-size: 13px;
+  text-decoration: none;
+}
+.back:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+.head h1 {
+  margin: 6px 0 2px;
+  font-size: 26px;
+}
+.head p {
+  margin: 0 0 12px;
+  color: var(--sub);
+}
+.main {
+  padding-bottom: 32px;
+}
+.status {
+  color: var(--sub);
+}
+
+/* 地図の種類(タブ) */
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 2px solid var(--line);
+}
+.tab {
+  flex: none;
+  margin-bottom: -2px;
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--sub);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+.tab[aria-selected='true'] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+
+/* 見た目と場所のボタン */
+.layers,
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.btn {
+  padding: 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+}
+.btn:hover,
+.btn:focus-visible {
+  border-color: var(--accent);
+}
+.layers .btn[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+.places .btn {
+  font-size: 13px;
+}
+
+/* 地図 */
+.map-wrap {
+  position: relative;
+}
+.map {
+  display: block;
+  width: 100%;
+  height: 60vh;
+  min-height: 340px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e8eef3;
+}
+.map-error {
+  position: absolute;
+  inset: 12px 12px auto;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--sub);
+  font-size: 14px;
+}
+.layer-desc {
+  margin: 0;
+  color: var(--sub);
+  font-size: 14px;
+}
+.leaflet-container {
+  font-family: inherit;
+}
+
+/* 比べる表 */
+.sec {
+  padding: 22px 0 8px;
+}
+.sec h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  background: var(--panel);
+  font-size: 14px;
+}
+th,
+td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  background: var(--bg);
+  font-size: 13px;
+}
+tbody th,
+td:nth-child(2),
+td:nth-child(3) {
+  min-width: 7em;
+}
+.note {
+  color: var(--sub);
+  font-size: 13px;
+}

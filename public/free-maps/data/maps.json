@@ -1,0 +1,130 @@
+{
+  "intro": "無料で使える地図を 4 種類、同じ場所で見比べられるようにしました。国土地理院の地図は、標準地図・淡色地図・航空写真・陰影起伏図を切り替えられます。地図を切り替えても、見ている場所はそのまま引き継ぎます。",
+  "places": [
+    { "name": "東京駅", "lat": 35.6812, "lng": 139.7671, "zoom": 15 },
+    { "name": "大阪城", "lat": 34.6873, "lng": 135.5262, "zoom": 15 },
+    { "name": "富士山", "lat": 35.3606, "lng": 138.7274, "zoom": 12 },
+    { "name": "札幌", "lat": 43.0687, "lng": 141.3508, "zoom": 13 },
+    { "name": "那覇", "lat": 26.2124, "lng": 127.6792, "zoom": 13 },
+    { "name": "日本全体", "lat": 36.5, "lng": 137.5, "zoom": 5 }
+  ],
+  "providers": [
+    {
+      "id": "gsi",
+      "name": "地理院タイル",
+      "engine": "leaflet",
+      "lib": "Leaflet",
+      "key": "いらない",
+      "terms": "「出典:国土地理院」と表示すれば、申請なしで使えます。",
+      "good": "日本の地図。地形・航空写真・防災に関わる地図が豊富",
+      "attribution": "<a href=\"https://maps.gsi.go.jp/development/ichiran.html\" target=\"_blank\" rel=\"noopener\">出典:国土地理院</a>",
+      "layers": [
+        {
+          "id": "std",
+          "name": "標準地図",
+          "url": "https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png",
+          "minZoom": 5,
+          "maxNativeZoom": 18,
+          "desc": "道路・建物・地名などが入った、いちばん基本の地図です。"
+        },
+        {
+          "id": "pale",
+          "name": "淡色地図",
+          "url": "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",
+          "minZoom": 5,
+          "maxNativeZoom": 18,
+          "desc": "標準地図の色を薄くした地図です。上に線や印を重ねる背景に向いています。"
+        },
+        {
+          "id": "photo",
+          "name": "航空写真",
+          "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+          "minZoom": 5,
+          "maxNativeZoom": 18,
+          "desc": "空から撮った写真をつなぎ合わせた地図です。撮った時期は場所によって違います。"
+        },
+        {
+          "id": "hillshade",
+          "name": "陰影起伏図",
+          "url": "https://cyberjapandata.gsi.go.jp/xyz/hillshademap/{z}/{x}/{y}.png",
+          "minZoom": 5,
+          "maxNativeZoom": 16,
+          "desc": "北西から光を当てたように影を付けて、山や谷の形を浮かび上がらせた地図です。"
+        }
+      ]
+    },
+    {
+      "id": "osm",
+      "name": "OpenStreetMap",
+      "engine": "leaflet",
+      "lib": "Leaflet",
+      "key": "いらない",
+      "terms": "出典の表示が必要です。公式のタイルサーバーは、アクセスの多いサイトでの利用を控えるよう求めています。",
+      "good": "世界中の地図。みんなで作るオープンなデータ",
+      "attribution": "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> contributors",
+      "layers": [
+        {
+          "id": "osm",
+          "name": "標準",
+          "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+          "minZoom": 3,
+          "maxNativeZoom": 19,
+          "desc": "OpenStreetMap の公式の見た目です。"
+        }
+      ]
+    },
+    {
+      "id": "ofm",
+      "name": "OpenFreeMap",
+      "engine": "maplibre",
+      "lib": "MapLibre GL JS",
+      "key": "いらない(登録もなし)",
+      "terms": "出典は地図に自動で表示されます。OpenStreetMap のデータを使ったベクトル地図です。",
+      "good": "なめらかに拡大・回転できる地図。色や見た目を自由に変えられる",
+      "layers": [
+        {
+          "id": "liberty",
+          "name": "Liberty",
+          "url": "https://tiles.openfreemap.org/styles/liberty",
+          "desc": "建物を立体で描く、色のはっきりした地図です。傾けると建物が立ち上がります。"
+        },
+        {
+          "id": "bright",
+          "name": "Bright",
+          "url": "https://tiles.openfreemap.org/styles/bright",
+          "desc": "明るい色づかいの、見やすい一般的な地図です。"
+        },
+        {
+          "id": "positron",
+          "name": "Positron",
+          "url": "https://tiles.openfreemap.org/styles/positron",
+          "desc": "灰色を基調にした淡い地図です。データを重ねる背景に向いています。"
+        }
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google マップ",
+      "engine": "iframe",
+      "lib": "なし(iframe で埋め込む)",
+      "key": "いらない",
+      "terms": "埋め込み用のページを iframe で表示します。線や印を重ねたり、見た目を変えたりはできません。",
+      "good": "お店や施設の情報。とにかく手軽に場所を見せたいとき",
+      "layers": [
+        {
+          "id": "roadmap",
+          "name": "地図",
+          "url": "https://maps.google.com/maps?ll={lat},{lng}&z={zoom}&t=m&hl=ja&output=embed",
+          "desc": "ふつうの Google マップです。"
+        },
+        {
+          "id": "satellite",
+          "name": "航空写真",
+          "url": "https://maps.google.com/maps?ll={lat},{lng}&z={zoom}&t=k&hl=ja&output=embed",
+          "desc": "Google マップの航空写真です。"
+        }
+      ]
+    }
+  ],
+  "note": "利用条件は変わることがあります。公開する前に、それぞれのサービスの規約を確かめてください。"
+}

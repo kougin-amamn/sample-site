@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>無料で使える地図くらべ</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="head">
+      <a class="back" href="../">← サンプル一覧</a>
+      <h1>無料で使える地図くらべ</h1>
+      <p id="intro"></p>
+    </header>
+
+    <main class="main">
+      <p id="status" class="status">読み込んでいます…</p>
+
+      <div id="app" hidden>
+        <div id="tabs" class="tabs" role="tablist" aria-label="地図の種類"></div>
+        <div id="layers" class="layers" role="group" aria-label="地図の見た目"></div>
+
+        <div class="map-wrap">
+          <div id="leafletMap" class="map"></div>
+          <div id="maplibreMap" class="map" hidden></div>
+          <iframe id="frameMap" class="map" title="Google マップ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
+          <p id="mapError" class="map-error" hidden></p>
+        </div>
+
+        <div id="places" class="places" role="group" aria-label="場所へ移動"></div>
+        <p id="layerDesc" class="layer-desc"></p>
+
+        <section class="sec">
+          <h2>4 つの地図のちがい</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">地図</th>
+                  <th scope="col">使う部品</th>
+                  <th scope="col">API キー</th>
+                  <th scope="col">条件</th>
+                  <th scope="col">向いている用途</th>
+                </tr>
+              </thead>
+              <tbody id="compare"></tbody>
+            </table>
+          </div>
+          <p id="note" class="note"></p>
+        </section>
+      </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
