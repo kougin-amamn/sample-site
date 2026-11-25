@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>拡張子変換(画像・音楽)</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="head">
+      <a class="back" href="../">← サンプル一覧</a>
+      <h1>拡張子変換(画像・音楽)</h1>
+      <p id="intro"></p>
+      <p class="safe">🔒 ファイルは送信されません。変換はすべてこの端末の中で行います。</p>
+    </header>
+
+    <nav class="toc" aria-label="目次">
+      <a href="#image">画像を変換</a>
+      <a href="#audio">音楽を変換</a>
+      <a href="#guide">形式のちがい</a>
+    </nav>
+
+    <main class="main">
+      <p id="status" class="status">読み込んでいます…</p>
+
+      <section id="image" class="sec" hidden>
+        <h2>画像を変換</h2>
+        <div class="opts">
+          <label
+            >変換後の形式
+            <select id="imgFmt"></select
+          ></label>
+          <label id="imgQWrap"
+            >画質 <input type="range" id="imgQ" min="40" max="100" value="90" />
+            <output id="imgQOut">90</output></label
+          >
+          <label id="imgBgWrap">透明部分の色 <input type="color" id="imgBg" value="#ffffff" /></label>
+          <label
+            >大きさ
+            <select id="imgScale"></select
+          ></label>
+        </div>
+        <label class="drop" id="imgDrop">
+          <input type="file" id="imgFile" multiple />
+          <span class="drop-main">画像を選ぶ</span>
+          <span class="drop-sub">ここにドラッグ&ドロップもできます(複数可)</span>
+        </label>
+        <div class="list-head" id="imgHead" hidden>
+          <span id="imgSum" class="note"></span>
+          <span class="list-btns">
+            <button type="button" class="p-try" id="imgRedo">今の設定で変換し直す</button>
+            <button type="button" class="p-try" id="imgAll">すべて保存</button>
+            <button type="button" class="p-try" id="imgClear">一覧を消す</button>
+          </span>
+        </div>
+        <ul class="files" id="imgList"></ul>
+        <p id="imgNote" class="note"></p>
+      </section>
+
+      <section id="audio" class="sec" hidden>
+        <h2>音楽を変換</h2>
+        <div class="opts">
+          <label
+            >変換後の形式
+            <select id="audFmt"></select
+          ></label>
+          <label id="audBrWrap"
+            >ビットレート
+            <select id="audBr"></select
+          ></label>
+          <label
+            >チャンネル
+            <select id="audCh">
+              <option value="0">そのまま</option>
+              <option value="1">モノラル</option>
+            </select></label
+          >
+          <label
+            >サンプリング周波数
+            <select id="audRate"></select
+          ></label>
+        </div>
+        <label class="drop" id="audDrop">
+          <input type="file" id="audFile" multiple />
+          <span class="drop-main">音楽ファイルを選ぶ</span>
+          <span class="drop-sub">ここにドラッグ&ドロップもできます(複数可)</span>
+        </label>
+        <div class="list-head" id="audHead" hidden>
+          <span id="audSum" class="note"></span>
+          <span class="list-btns">
+            <button type="button" class="p-try" id="audRedo">今の設定で変換し直す</button>
+            <button type="button" class="p-try" id="audAll">すべて保存</button>
+            <button type="button" class="p-try" id="audClear">一覧を消す</button>
+          </span>
+        </div>
+        <ul class="files" id="audList"></ul>
+        <p id="audNote" class="note"></p>
+      </section>
+
+      <section id="guide" class="sec" hidden>
+        <h2>形式のちがい</h2>
+        <p id="renameNote" class="note"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">種類</th>
+                <th scope="col">形式</th>
+                <th scope="col">圧縮</th>
+                <th scope="col">透明</th>
+                <th scope="col">向いている使い方</th>
+              </tr>
+            </thead>
+            <tbody id="guideBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/image.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

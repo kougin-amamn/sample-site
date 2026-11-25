@@ -3,27 +3,14 @@
     "slug": "flags",
     "title": "SVG 国旗帳",
     "desc": "主要な国と地域の国旗を SVG で描き、地域ごとに並べた図鑑です。文字はパスに変換してあり、どの端末でも同じ形で表示されます。",
-    "tags": [
-      "SVG",
-      "JSON",
-      "40 か国・地域"
-    ],
-    "thumbs": [
-      "flags/svg/jp.svg",
-      "flags/svg/br.svg",
-      "flags/svg/gb.svg",
-      "flags/svg/za.svg"
-    ]
+    "tags": ["SVG", "JSON", "40 か国・地域"],
+    "thumbs": ["flags/svg/jp.svg", "flags/svg/br.svg", "flags/svg/gb.svg", "flags/svg/za.svg"]
   },
   {
     "slug": "canvas-effects",
     "title": "Canvas の自然現象",
     "desc": "波・波紋・炎・雨・カミナリ・雪・花火・オーロラを canvas と JavaScript だけで描いたエフェクト集です。タップやなぞる操作に反応するものもあります。",
-    "tags": [
-      "Canvas",
-      "アニメーション",
-      "8 種類"
-    ],
+    "tags": ["Canvas", "アニメーション", "8 種類"],
     "thumbs": [
       "canvas-effects/thumbs/waves.jpg",
       "canvas-effects/thumbs/fire.jpg",
@@ -35,23 +22,14 @@
     "slug": "beep",
     "title": "ビープ音",
     "desc": "音声ファイルを使わず、Web Audio API でビープ音をその場で作って鳴らすサンプルです。周波数・長さ・波形を変えて、よくある電子音も試せます。",
-    "tags": [
-      "Web Audio API",
-      "音"
-    ],
-    "thumbs": [
-      "beep/thumbs/device.jpg"
-    ]
+    "tags": ["Web Audio API", "音"],
+    "thumbs": ["beep/thumbs/device.jpg"]
   },
   {
     "slug": "svg-pattern",
     "title": "SVG 柄工房",
     "desc": "ドットやストライプから青海波・七宝などの和柄まで、色や大きさを変えて SVG の柄を作れます。SVG・PNG・CSS で持ち帰れます。",
-    "tags": [
-      "SVG",
-      "和柄",
-      "10 種類"
-    ],
+    "tags": ["SVG", "和柄", "10 種類"],
     "thumbs": [
       "svg-pattern/thumbs/seigaiha.jpg",
       "svg-pattern/thumbs/shippo.jpg",
@@ -63,12 +41,7 @@
     "slug": "yosegi",
     "title": "寄木模様帳",
     "desc": "箱根寄木細工の幾何学模様15種を、樹種ごとの色と木目つきで描いています。Canvas 版と、木目を feTurbulence で作る SVG 版を切り替えられ、PNG・SVG で保存できます。",
-    "tags": [
-      "Canvas",
-      "SVG",
-      "和柄",
-      "15 種類"
-    ],
+    "tags": ["Canvas", "SVG", "和柄", "15 種類"],
     "thumbs": [
       "yosegi/thumbs/kikkou.jpg",
       "yosegi/thumbs/asanoha.jpg",
@@ -80,11 +53,7 @@
     "slug": "ui-icons",
     "title": "ユニバーサルデザイン アイコン集",
     "desc": "電源・電池・電波・再生など、アプリの操作部品に使うユニバーサルデザインの SVG アイコンを分類ごとに一覧にしました。名前や用途で探せて、大きさ・線の太さ・色を変えて SVG をコピー・保存できます。",
-    "tags": [
-      "SVG",
-      "UI",
-      "101 個"
-    ],
+    "tags": ["SVG", "UI", "101 個"],
     "thumbs": [
       "ui-icons/thumbs/power.svg",
       "ui-icons/thumbs/signal.svg",
@@ -96,12 +65,7 @@
     "slug": "weather-icons",
     "title": "ユニバーサルデザイン 天気アイコン集",
     "desc": "晴れ・雨・雪などの天気と「時々」「のち」の組み合わせ、気温・湿度などの指標を、ユニバーサルデザインの SVG アイコンにしました。テレビの天気予報でおなじみのカラー、線画に色を付けたフラット、モノトーンの3セットを切り替えられ、週間予報の表示例つきです。",
-    "tags": [
-      "SVG",
-      "天気",
-      "3 セット",
-      "25 個"
-    ],
+    "tags": ["SVG", "天気", "3 セット", "25 個"],
     "thumbs": [
       "weather-icons/thumbs/sunny.svg",
       "weather-icons/thumbs/rain.svg",
@@ -113,11 +77,7 @@
     "slug": "color-guide",
     "title": "色のユニバーサルデザイン帳",
     "desc": "色の心理的効果、色相環と補色、色覚の多様性(P型・D型・T型など)と高齢者(白内障)の見え方、見やすい推奨配色をまとめました。見え方シミュレーターとコントラスト比チェックつきです。",
-    "tags": [
-      "色",
-      "ユニバーサルデザイン",
-      "シミュレーター"
-    ],
+    "tags": ["色", "ユニバーサルデザイン", "シミュレーター"],
     "thumbs": [
       "color-guide/thumbs/wheel.svg",
       "color-guide/thumbs/pair.svg",
@@ -129,11 +89,7 @@
     "slug": "color-mixing",
     "title": "混色の基本",
     "desc": "絵の具の三原色と光の吸いこみ方から、ほしい色の作り方までをまとめました。絵の具を混ぜる体験と光を重ねる体験、赤と青の種類で比べる紫の作り方つきです。",
-    "tags": [
-      "色",
-      "絵の具",
-      "混色"
-    ],
+    "tags": ["色", "絵の具", "混色"],
     "thumbs": [
       "color-mixing/thumbs/primaries.svg",
       "color-mixing/thumbs/palette.svg",
@@ -145,11 +101,7 @@
     "slug": "hanabi",
     "title": "花火シミュレーター",
     "desc": "玉の大きさ・形・色を選んで、Canvasの夜空に花火を打ち上げます。尺玉や三尺玉の高さ・開く大きさ・値段の表、何発でいくらの計算、花火の色を生む炎色反応つきです。",
-    "tags": [
-      "花火",
-      "Canvas",
-      "色"
-    ],
+    "tags": ["花火", "Canvas", "色"],
     "thumbs": [
       "hanabi/thumbs/sky.svg",
       "hanabi/thumbs/sizes.svg",
@@ -161,11 +113,7 @@
     "slug": "age-table",
     "title": "年齢早見表",
     "desc": "生まれた年から年齢・和暦・干支がひと目で分かる早見表です。開いた日を基準に年齢を計算するので、年が変わっても作り直す必要がありません。生年月日からの計算と、還暦・米寿など長寿のお祝いの表つきです。",
-    "tags": [
-      "日付",
-      "JSON",
-      "干支"
-    ],
+    "tags": ["日付", "JSON", "干支"],
     "thumbs": [
       "age-table/thumbs/table.svg",
       "age-table/thumbs/calendar.svg",
@@ -177,11 +125,18 @@
     "slug": "kana-frequency",
     "title": "五十音・周波数分布マップ",
     "desc": "日本語の母音フォルマントと子音の周波数特性をモデル化し、五十音別の分布・ヒートマップ・CSVを比較できます。",
-    "tags": [
-      "音響",
-      "五十音",
-      "ヒートマップ",
-      "モデル"
+    "tags": ["音響", "五十音", "ヒートマップ", "モデル"]
+  },
+  {
+    "slug": "file-convert",
+    "title": "拡張子変換(画像・音楽)",
+    "desc": "画像(PNG・JPEG・WebP・AVIF・BMP)と音楽(WAV・MP3)の形式を変換します。変換はブラウザの中だけで行い、ファイルはどこにも送りません。複数ファイルをまとめて変換できます。",
+    "tags": ["ファイル", "Canvas", "Web Audio"],
+    "thumbs": [
+      "file-convert/thumbs/arrow.svg",
+      "file-convert/thumbs/image.svg",
+      "file-convert/thumbs/music.svg",
+      "file-convert/thumbs/lock.svg"
     ]
   }
 ]
