@@ -96,20 +96,25 @@
         len = chs[0].length,
         FRAME = 1152,
         STEP = FRAME * 400,
-        ints = chs.map(function (d) {
-          var a = new Int16Array(len);
-          for (var i = 0; i < len; i++) a[i] = to16(d[i]);
-          return a;
+        /* 16 ビットへの変換は 1 コマ分ずつ行う(曲全体を写すと長い曲でメモリが足りなくなる) */
+        bufs = chs.map(function () {
+          return new Int16Array(FRAME);
         }),
         parts = [],
         pos = 0;
+      function frame(c, from, n) {
+        var d = chs[c],
+          a = n === FRAME ? bufs[c] : new Int16Array(n);
+        for (var i = 0; i < n; i++) a[i] = to16(d[from + i]);
+        return a;
+      }
       return new Promise(function (ok) {
         (function step() {
           var end = Math.min(len, pos + STEP);
           for (; pos < end; pos += FRAME) {
-            var l = ints[0].subarray(pos, Math.min(pos + FRAME, len));
-            var r = ints[1] ? ints[1].subarray(pos, Math.min(pos + FRAME, len)) : undefined;
-            var out = r ? enc.encodeBuffer(l, r) : enc.encodeBuffer(l);
+            var n = Math.min(FRAME, len - pos),
+              l = frame(0, pos, n);
+            var out = chs[1] ? enc.encodeBuffer(l, frame(1, pos, n)) : enc.encodeBuffer(l);
             if (out.length) parts.push(new Uint8Array(out));
           }
           progress(pos / len);
