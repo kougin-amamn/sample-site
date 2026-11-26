@@ -1,0 +1,105 @@
+/* 群馬の会話音声の自動測定の見た目(ページ本体の配色 light-dark に合わせる) */
+.am-find {
+  padding: 4px 14px;
+  border-left: 4px solid #147e9c;
+  background: light-dark(#eef7fa, #1a3442);
+  border-radius: 8px;
+}
+.am-find h3,
+.am-caution h3 {
+  margin: 10px 0 4px;
+  font-size: 16px;
+}
+.am-find ul,
+.am-caution ul,
+.am-method ul {
+  margin: 4px 0 10px;
+  padding-left: 1.3em;
+  line-height: 1.7;
+}
+.am-table {
+  max-height: none;
+  margin: 12px 0;
+}
+.am-table th {
+  width: 12em;
+}
+.am-table td {
+  white-space: normal;
+}
+.am-fig {
+  margin: 18px 0 8px;
+}
+.am-fig figcaption {
+  font-weight: 700;
+  font-size: 14px;
+}
+.am-chart {
+  max-width: 720px;
+}
+.am-grid {
+  stroke: light-dark(#e4e9ed, #344453);
+}
+.am-tick {
+  font-size: 11px;
+  fill: currentColor;
+  opacity: 0.75;
+}
+.am-label {
+  font-size: 12px;
+  fill: currentColor;
+}
+.am-non {
+  fill: light-dark(#9fb1c1, #6f8597);
+}
+.am-fin {
+  fill: #147e9c;
+}
+.am-line {
+  fill: none;
+  stroke: #147e9c;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.am-fit {
+  stroke: light-dark(#b85c00, #f0a35e);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.am-legend {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 4px 0;
+  font-size: 13px;
+}
+.am-key {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  margin-left: 8px;
+  border-radius: 2px;
+}
+.am-key-non {
+  background: light-dark(#9fb1c1, #6f8597);
+}
+.am-key-fin {
+  background: #147e9c;
+}
+.am-caution {
+  margin-top: 14px;
+  padding: 4px 14px;
+  border-left: 4px solid light-dark(#b85c00, #f0a35e);
+  background: light-dark(#fff6ec, #3a2a1a);
+  border-radius: 8px;
+}
+.am-method summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.am-scroll {
+  overflow-x: auto;
+}
+.am-scroll .am-chart {
+  min-width: 560px;
+}
