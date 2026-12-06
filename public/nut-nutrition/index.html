@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ナッツの栄養と可食部計算</title>
+<meta name="description" content="ピスタチオなど4種類の栄養価を比較。殻付きの重さから可食部と栄養量を計算できます。">
+<link rel="stylesheet" href="style.css">
+<script src="calculator.js" defer></script>
+</head>
+<body>
+<main>
+  <a class="back" href="../">サンプル一覧</a>
+  <header>
+    <h1>ナッツの栄養と可食部計算</h1>
+    <p>殻付きピスタチオ100 gから取れる実は約55 g。食べられる量と栄養価を、重さから計算できます。</p>
+  </header>
+
+  <section class="panel" aria-labelledby="calculator">
+    <h2 id="calculator">重さから計算</h2>
+    <form id="calculator-form">
+      <div class="inputs">
+        <label>ナッツの種類
+          <select id="nut">
+            <option value="pistachio">ピスタチオ</option>
+            <option value="almond">アーモンド</option>
+            <option value="walnut">くるみ</option>
+            <option value="cashew">カシューナッツ</option>
+          </select>
+        </label>
+        <label>量り方
+          <select id="basis">
+            <option value="edible">実だけ</option>
+            <option value="shell" selected>殻付き</option>
+          </select>
+        </label>
+        <label>重さ（g）
+          <input id="weight" type="number" inputmode="decimal" min="0" max="1000000" step="any" value="100" required>
+        </label>
+      </div>
+      <p id="note">ピスタチオの殻の割合は45％が目安です。</p>
+      <noscript><p>自動計算にはJavaScriptを有効にしてください。下の式と栄養表でも計算できます。</p></noscript>
+    </form>
+    <div class="results" id="results" role="status" aria-atomic="true">
+      <dl>
+        <div><dt>可食部</dt><dd id="edible">55 g</dd></div>
+        <div><dt>エネルギー</dt><dd id="energy">339.4 kcal</dd></div>
+        <div><dt>たんぱく質</dt><dd id="protein">9.57 g</dd></div>
+        <div><dt>脂質</dt><dd id="fat">30.86 g</dd></div>
+        <div><dt>炭水化物</dt><dd id="carbs">11.5 g</dd></div>
+        <div><dt>食物繊維</dt><dd id="fiber">5.06 g</dd></div>
+      </dl>
+    </div>
+    <div class="formula">
+      <h3>計算式</h3>
+      <ul>
+        <li>可食部（g）＝ 殻付き重量（g）×（1 − 殻の割合 ÷ 100）</li>
+        <li>実だけを量ったときの可食部（g）＝ 量った重量（g）</li>
+        <li>食べた分の栄養量 ＝ 可食部100 gあたりの成分値 × 可食部（g）÷ 100</li>
+      </ul>
+      <p>例　ピスタチオ殻付き100 g → 100 × 0.55 ＝ 55 g。エネルギーは 617 × 55 ÷ 100 ＝ 約339 kcal。</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="comparison">
+    <h2 id="comparison">ナッツ4種類の栄養価</h2>
+    <p>可食部100 gあたり。加工程度や味付けは表の食品名を参照してください。</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="comparison">
+      <table>
+        <thead>
+          <tr><th scope="col">食品</th><th scope="col">エネルギー<br>kcal</th><th scope="col">たんぱく質<br>g</th><th scope="col">脂質<br>g</th><th scope="col">炭水化物<br>g</th><th scope="col">食物繊維<br>g</th></tr>
+        </thead>
+        <tbody>
+          <tr id="pistachio" data-shell-percent="45"><th scope="row"><a href="https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=5_05026_7">ピスタチオ</a><small>いり・味付け</small></th><td>617</td><td>17.4</td><td>56.1</td><td>20.9</td><td>9.2</td></tr>
+          <tr id="almond"><th scope="row"><a href="https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=5_05040_7">アーモンド</a><small>いり・無塩</small></th><td>608</td><td>20.3</td><td>54.1</td><td>20.7</td><td>11.0</td></tr>
+          <tr id="walnut"><th scope="row"><a href="https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=5_05014_7">くるみ</a><small>いり</small></th><td>713</td><td>14.6</td><td>68.8</td><td>11.7</td><td>7.5</td></tr>
+          <tr id="cashew"><th scope="row"><a href="https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=5_05005_7">カシューナッツ</a><small>フライ・味付け</small></th><td>591</td><td>19.8</td><td>47.6</td><td>26.7</td><td>6.7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source">出典　文部科学省「日本食品標準成分表（八訂）増補2023年」。商品ごとの栄養価はパッケージの表示を参照してください。</p>
+  </section>
+
+  <section class="panel facts" aria-labelledby="facts">
+    <h2 id="facts">ナッツの豆知識</h2>
+    <dl>
+      <dt>ピスタチオの実を正確に量るには</dt>
+      <dd>殻の割合には個体差があります。食べる前の殻付き重量から、食べた後に残った殻の重量を引けば、実際に食べた実の重さがわかります。</dd>
+      <dt>アーモンドとビタミンE</dt>
+      <dd>炒った無塩アーモンド100 gには、ビタミンEの一種であるα-トコフェロールが29.0 mg含まれます。</dd>
+      <dt>くるみのオメガ3</dt>
+      <dd>炒ったくるみ100 gには、オメガ3脂肪酸の一種である<a href="https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=5_05014_7&amp;MODE=4">α-リノレン酸が9.0 g</a>含まれます。</dd>
+      <dt>カシューナッツに含まれる銅</dt>
+      <dd>フライ・味付けのカシューナッツ100 gには銅が1.89 mg含まれ、掲載した4種類の中では最も多い値です。</dd>
+    </dl>
+  </section>
+</main>
+</body>
+</html>
