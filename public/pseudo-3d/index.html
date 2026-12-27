@@ -26,6 +26,7 @@
       <p class="small">映像はこの端末の中だけで処理します。<a class="back" href="../">サンプル一覧</a></p>
     </section>
 
+    <p id="lost" class="lost" role="status" hidden></p>
     <p id="toast" class="toast" role="status" hidden></p>
     <button id="open" class="open" aria-expanded="false" aria-controls="panel" hidden>設定</button>
 
@@ -89,6 +90,8 @@
       <div class="row">
         <label class="chk"><input type="checkbox" id="showMeter" />計測値を出す</label>
         <label class="chk"><input type="checkbox" id="showCam" />カメラの映像を出す</label>
+        <button id="goRec">精度を記録</button>
+        <button id="stopCam">カメラを止める</button>
         <button id="full">全画面</button>
       </div>
     </section>
@@ -111,6 +114,25 @@
       </table>
       <p id="distMsg" class="small" role="status"></p>
       <div class="row"><button id="distFit" disabled>この結果で補正</button><button id="distOk" class="main">閉じる</button></div>
+    </dialog>
+
+    <dialog id="dlgRec">
+      <h2>精度を記録</h2>
+      <p>先に「いまの位置を正面にする」を済ませ、目の位置を定規で測って入れてください。左右は画面の中央から右がプラス、上下は上がプラスです。</p>
+      <div class="rec">
+        <label>左右<input type="number" id="recX" value="0" step="0.5" inputmode="decimal" />cm</label>
+        <label>上下<input type="number" id="recY" value="0" step="0.5" inputmode="decimal" />cm</label>
+        <label>距離<input type="number" id="recZ" value="50" step="0.5" inputmode="decimal" />cm</label>
+        <label>条件<select id="recCond"></select></label>
+      </div>
+      <div class="row"><button id="recGo" class="main"></button><span id="recMsg" class="small" role="status"></span></div>
+      <div class="scroll" id="recTable" hidden>
+        <table>
+          <thead><tr><th>条件</th><th>正解（左右/上下/距離 cm）</th><th>ずれ（cm）</th><th>ゆれ（mm）</th><th>遅れ 中央/95%（ms）</th><th>回/秒</th><th>検出</th></tr></thead>
+          <tbody id="recRows"></tbody>
+        </table>
+      </div>
+      <div class="row"><button id="recSave">CSVを保存</button><button id="recCopy">結果をコピー</button><button id="recClear">消す</button><button id="recOk">閉じる</button></div>
     </dialog>
 
     <script type="module" src="js/app.js"></script>

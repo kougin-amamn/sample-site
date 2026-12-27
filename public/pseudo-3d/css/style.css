@@ -15,11 +15,15 @@ button{font:inherit;min-height:44px;padding:0 16px;border:1px solid var(--line);
 button.main{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
 button:hover{border-color:var(--ink)}button:active{transform:translateY(1px)}
 button:disabled{opacity:.45;cursor:default}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
 .intro{position:fixed;left:0;right:0;bottom:0;z-index:4;display:grid;gap:14px;background:var(--sheet);padding:20px max(20px,5vw) calc(20px + env(safe-area-inset-bottom))}
 .intro>*{max-width:640px}
 .open{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;opacity:.82}
 .toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;width:max-content;max-width:min(88vw,520px);background:var(--bg);border-radius:6px;padding:10px 16px;font-size:15px}
+.lost{position:fixed;left:50%;bottom:calc(138px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;width:max-content;max-width:86vw;background:var(--bg);border:1px solid #ffab94;border-radius:6px;padding:8px 16px;font-size:15px}
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 18px}.rec label{grid-template-columns:3em 1fr auto}
+input[type=number],select{font:inherit;width:100%;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:#0f1816;color:var(--ink)}
+.scroll{overflow-x:auto}#dlgRec{width:min(94vw,720px)}#dlgRec th:first-child,#dlgRec td:first-child{text-align:left}
 .panel{position:fixed;z-index:5;right:0;bottom:0;width:min(100%,420px);max-height:min(62vh,640px);overflow-y:auto;background:var(--sheet);padding:14px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:18px;align-content:start}
 .phead{display:flex;justify-content:space-between;align-items:center}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}

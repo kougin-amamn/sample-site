@@ -61,15 +61,15 @@ export class Tracker {
   async startCamera() {
     const c = this.cfg.camera;
     this.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'user', width: { ideal: c.width }, height: { ideal: c.height }, frameRate: { ideal: c.fps } } });
-    this.video.srcObject = this.stream; await this.video.play(); this.on = true; this.loop();
+    this.video.srcObject = this.stream; await this.video.play(); this.on = true; this.run = (this.run || 0) + 1; this.loop(this.run);
   }
-  loop() {
+  loop(run) {
     const v = this.video;
     if (v.requestVideoFrameCallback) {
-      const f = (now, m) => { if (!this.on) return; v.requestVideoFrameCallback(f); this.feed(now, m); };
+      const f = (now, m) => { if (!this.on || run !== this.run) return; v.requestVideoFrameCallback(f); this.feed(now, m); };
       v.requestVideoFrameCallback(f);
     } else {
-      let last = -1; const f = now => { if (!this.on) return; requestAnimationFrame(f); if (v.currentTime !== last) { last = v.currentTime; this.feed(now, null); } };
+      let last = -1; const f = now => { if (!this.on || run !== this.run) return; requestAnimationFrame(f); if (v.currentTime !== last) { last = v.currentTime; this.feed(now, null); } };
       requestAnimationFrame(f);
     }
   }
@@ -97,11 +97,13 @@ export class Tracker {
     this.luma = t / (d.length / 4);
   }
   result(m) {
+    if (!this.on) return;
     const now = performance.now(), s = this.stat;
     push(s.det, now); push(s.ms, m.ms); push(s.lag, now - m.tc);
     const g = m.L && this.geo.read(m.L, m.W, m.H, focalPx(m.W, m.H, this.cfg.camera.longFovDeg) * this.focalK);
     this.state = g ? (g.whole ? 'ok' : 'near') : 'none';
     if (g) { this.lastSeen = now; this.onFace(g, m.tc / 1000); }
+    if (this.onResult) this.onResult({ valid: !!g, ms: m.ms, lag: now - m.tc, t: m.tc / 1000 });
     this.tune();
   }
   /* iOS では押した直後に許可を求める必要があるので、最初に呼ぶ */

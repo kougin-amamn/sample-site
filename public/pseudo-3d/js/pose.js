@@ -52,8 +52,10 @@ export class Kalman1 {
    傾きセンサーがあるときは「地面に対して動かない座標」で頭を追い、描く瞬間の端末の向きで画面の座標へ戻す。
    カメラが遅れても、端末を傾けた分はセンサーの速さで反映される。 */
 export class HeadEstimator {
-  constructor(cfg) { this.cfg = cfg; this.hist = []; this.useImu = false; this.gain = 1; this.reset(); }
+  constructor(cfg) { this.cfg = cfg; this.hist = []; this.useImu = false; this.gain = 1; this.epoch = 0; this.reset(); }
+  /* epoch: 位置が連続しなくなった回数。表示側はこれが変わったら、急にとばさず寄せる */
   reset() {
+    this.epoch++; this.held = null;
     const c = this.cfg, g = this.gain;
     this.k = [new Kalman1(c.sigmaA * g, c.sigmaXY), new Kalman1(c.sigmaA * g, c.sigmaXY), new Kalman1(c.sigmaA * g, c.sigmaZ)];
     this.half = null;
@@ -78,8 +80,23 @@ export class HeadEstimator {
     const imu = this.imuAllowed !== false && this.imuAlive(t);
     if (imu !== this.useImu) { this.useImu = imu; this.reset(); }
     const w = imu ? qRot(this.rotAt(t), head) : head;
-    this.k.forEach((k, i) => k.update(w[i], t));
+    const last = this.k[0].t;
+    if (last !== null && t <= last) return;               // 並行検出で順番が前後した古い結果
+    if (last !== null && t - last > 0.6) this.epoch++;     // 見失ったあとの再検出
+    else if (last !== null && this.isJump(w, t)) return;   // 1回だけの誤検出かもしれないので、次を待つ
+    this.k.forEach((k, i) => k.update(w[i], t)); this.held = null;
     this.half = this.half ? this.half.map((v, i) => v + (half[i] - v) * 0.2) : half.slice();
+  }
+  /* 予測から物理的に無理なほど離れているか。2回続けて同じ所に出たら、本当に動いたとみなす */
+  isJump(w, t) {
+    const c = this.cfg, dt = t - this.k[0].t, gate = c.gateCm + c.gateAccel * dt * dt / 2;
+    const far = this.k.some((k, i) => Math.abs(w[i] - (k.p + k.v * dt)) > gate * (i === 2 ? 2.5 : 1));
+    if (!far) return false;
+    const h = this.held; this.held = { w, t };
+    if (!h) return true;
+    const g2 = c.gateCm + c.gateAccel * (t - h.t) ** 2 / 2 + 40 * (t - h.t);
+    if (w.some((v, i) => Math.abs(v - h.w[i]) > g2 * (i === 2 ? 2.5 : 1))) return true;
+    this.k.forEach((k, i) => k.update(h.w[i], h.t)); return false;
   }
   get ready() { return this.k[0].t !== null; }
   age(t) { return this.ready ? t - this.k[0].t : Infinity; }
