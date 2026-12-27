@@ -145,6 +145,13 @@ export function windowFrustum(eye, Ws, Hs, near) {
   const k = near / eye[2];
   return { l: (-Ws / 2 - eye[0]) * k, r: (Ws / 2 - eye[0]) * k, b: (-Hs / 2 - eye[1]) * k, t: (Hs / 2 - eye[1]) * k };
 }
+/* 近づいたときの倍率 want を、手前の物（fit）が画面からはみ出さない範囲に抑える。上限の手前から滑らかに効かせる */
+export function zoomInFrame(want, eye, fit, Ws, Hs) {
+  const z = eye[2], at = (p, e) => Math.abs(p * z + e * fit.d) / (z + fit.d);
+  const w = Math.max(at(fit.x, eye[0]), at(-fit.x, eye[0])), h = Math.max(at(fit.top, eye[1]), at(fit.bottom, eye[1]));
+  const cap = Math.max(1, Math.min(Ws / 2 / w, Hs / 2 / h) * .97), knee = 1 + (cap - 1) * .6;
+  return want <= knee ? want : knee + (cap - knee) * (1 - Math.exp(-(want - knee) / (cap - knee || 1e-6)));
+}
 /* 奥行き depth cm までの物を両目で見たときの視差（度）が limitDeg を超えない、両目の差の倍率 */
 export function comfortScale(ipd, z, depth, limitDeg) {
   const full = ipd * (1 / z - 1 / (z + depth)) * 180 / Math.PI;

@@ -55,17 +55,18 @@ export function buildScene(kind, Ws, Hs, S) {
   for (const [w, h, x, y] of [[ft, Hs, -Ws / 2 + ft / 2, 0], [ft, Hs, Ws / 2 - ft / 2, 0], [Ws, ft, 0, Hs / 2 - ft / 2], [Ws, ft, 0, -Hs / 2 + ft / 2]]) {
     const m = mesh(new THREE.BoxGeometry(w, h, fd), fm, '窓枠'); m.position.set(x, y, -fd / 2); m.castShadow = m.receiveShadow = false; win.add(m);
   }
-  let aim = null; root.add(win, air); const back = kind === 'grid' ? 0 : D * .25; // 離れたときに見える、窓より手前の地面
+  let fit = null, aim = null; root.add(win, air); const back = kind === 'grid' ? 0 : D * .25; // 離れたときに見える、窓より手前の地面
   if (kind === 'grid') buildGrid(); else buildTorii();
 
   /* ---------- 千本鳥居 ---------- */
   function buildTorii() {
     const floor = -Hs / 2 + ft, G = S.gates;
-    const gh = Math.min(Hs * .84, Ws * 1.32), gw = Math.min(Ws * .86, gh * .8), pr = gw * G.pillar;
+    const gh = Math.min(Hs * .84, Ws * 1.32), gw = Math.min(Ws * .74, gh * .8), pr = gw * G.pillar;
     const zs = Array.from({ length: G.count }, (_, i) => (G.first + (G.last - G.first) * i / (G.count - 1)) * K);
     const paint = keep(grainTex(170, .2));
     const red = std({ color: G.red, map: paint }), beam = std({ color: G.red }), black = std({ color: G.black });
     aim = { x: 0, y: floor + gh * .4, at: -G.first * K * 1.6, keep: .55 };
+    fit = { x: gw * .6, top: floor + gh * .97, bottom: floor, d: -G.first * K };  // 手前の鳥居の端。拡大してもここが画面に収まるようにする
     const px = gw / 2 - pr, both = f => zs.flatMap(z => [-1, 1].map(s => o => f(o, s, z)));
     const lean = .02;
     inst(new THREE.CylinderGeometry(pr * .9, pr, gh * .9, 14), red, both((o, s, z) => { o.position.set(s * px, floor + gh * .45, z); o.rotation.z = s * lean; }), '柱');
@@ -170,7 +171,7 @@ export function buildScene(kind, Ws, Hs, S) {
   root.add(sun, sun.target);
 
   return {
-    root, win, air, aim, fogNear: S.fog.near * K, fogFar: S.fog.far * K, K, back, front: (grid ? 20 * K : D) * .62, depth: grid ? 20 * K : D, far: grid ? 20 * K : D * 1.35,
+    root, win, air, aim, fit, fogNear: S.fog.near * K, fogFar: S.fog.far * K, K, back, front: (grid ? 20 * K : D) * .62, depth: grid ? 20 * K : D, far: grid ? 20 * K : D * 1.35,
     background: new THREE.Color(grid ? '#d9d6cd' : S.sky),
     fog: grid ? null : new THREE.Fog(S.fog.color, S.fog.near * K, S.fog.far * K),
     update: t => moving.forEach(f => f(t)),

@@ -1,6 +1,6 @@
 /* 描画と、左右の目への分け方（片目用・赤青メガネ・レンズシート・左右ならび） */
 import * as THREE from 'three';
-import { windowFrustum, comfortScale } from './pose.js';
+import { windowFrustum, comfortScale, zoomInFrame } from './pose.js';
 import { buildScene } from './scene.js';
 
 const FRAG = /* glsl */`
@@ -85,9 +85,11 @@ export class Display {
   }
   /* head: 両目の中点、half: 中点から右目への向き、eye: 片目用のときに使う目 */
   /* near: 近づいたときの動き。{ fwd } 景色の中へ進む距離（cm）。目と窓を進める
-     { zoom, z } 距離 z から見た絵のまま、画面の中央を基準に zoom 倍する（窓枠は動かさない） */
-  draw(eyes, half, eye, lens, { fwd = 0, zoom = 1, z: zFix = 0 } = {}) {
-    const head = zFix ? [eyes[0] * zFix / eyes[2], eyes[1] * zFix / eyes[2], zFix] : eyes; this.zoom = zoom;
+     { zoom, z } 距離 z から見た絵を zoom 倍する。手前の物は画面に収まる大きさで止める（窓枠は動かさない） */
+  draw(eyes, half, eye, lens, { fwd = 0, zoom: want = 1, z: z0 = 0 } = {}) {
+    const head = z0 ? [eyes[0], eyes[1], z0] : eyes;   // 近づいても絵の形は変えず、大きさだけを変える this.last = head;
+    // 上限はゆっくり変わる目の位置で決める。横へ動いただけで大きさが変わらないように
+    const zoom = z0 && this.world.fit ? zoomInFrame(want, this.slow || head, this.world.fit, this.Ws, this.Hs) : want; this.zoom = zoom;
     const w = this.world; this.fwd = Math.min(Math.max(fwd, -w.back), w.front); 
     // 進むほど、目の通り道を鳥居の開口部の中央へ寄せる（梁や柱にぶつからないように）
     const p = w.aim ? Math.min(Math.max(this.fwd / w.aim.at, 0), 1) : 0, q = p * p * (3 - 2 * p);
@@ -111,7 +113,9 @@ export class Display {
     if (lens) { u.pitch.value = lens.pitchMm / 10; u.slant.value = Math.tan(lens.slantDeg * Math.PI / 180); u.gap.value = lens.gapMm / 10; u.lensOff.value = lens.offsetMm / 10; u.sub.value = { none: 0, rgb: 1, bgr: 2 }[lens.subpixel]; }
     this.r.render(this.post, this.pc);
   }
-  update(dt) { this.t += dt; this.world.update(this.t); }
+  update(dt) {
+    if (this.last) { const k = 1 - Math.exp(-dt / 1.5); this.slow = this.slow ? this.slow.map((v, i) => v + (this.last[i] - v) * k) : this.last.slice(); }
+    this.t += dt; this.world.update(this.t); }
   setScale(s) { this.scale = s; this.fitTargets(); }
   dispose() { this.world && this.world.dispose(); this.rt.forEach(t => t.dispose()); this.mat.dispose(); this.quad.geometry.dispose(); this.r.dispose(); }
 }

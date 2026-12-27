@@ -5,7 +5,7 @@
   "sky": "#22343f",
   "skyStops": [[0, "#182833"], [0.45, "#2b4350"], [0.72, "#5d6f6e"], [0.86, "#b08a62"], [0.9, "#c99a66"], [1, "#6b6a55"]],
   "light": { "skyColor": "#a9c7d6", "groundColor": "#3a2a1c", "hemi": 1.5, "sunColor": "#ffd9a8", "sun": 3.4, "sunDir": [-0.45, 1.0, 0.55] },
-  "gates": { "count": 9, "first": -3.2, "last": -41, "pillar": 0.05, "red": "#c93a1f", "black": "#1a1614" },
+  "gates": { "count": 9, "first": -15, "last": -44, "pillar": 0.05, "red": "#c93a1f", "black": "#1a1614" },
   "trees": { "count": 18, "color": "#4b3a2d" },
   "lanterns": { "every": 2, "radius": 0.62, "color": "#ffb457" },
   "leaves": { "count": 30, "nearCount": 5, "size": 0.24, "front": 3, "back": -30, "colors": ["#e8622a", "#f0a22e", "#c8341d", "#f4c84a"], "fall": 0.9 },
