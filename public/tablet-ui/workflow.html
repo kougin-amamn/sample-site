@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>実用例 | タブレットUI</title>
+    <meta name="description" content="備品の返却記録を、従来のフォームとタップ中心の画面で比べます。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="lib/tokens.css" />
+    <link rel="stylesheet" href="lib/components.css" />
+    <link rel="stylesheet" href="lib/layout.css" />
+    <link rel="stylesheet" href="css/site.css" />
+    <script type="module" src="js/workflow.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-in">
+      <a class="back" href="../">← サンプル一覧</a>
+      <nav class="nav" aria-label="タブレットUI">
+        <a href="./">入口</a>
+        <a href="parts.html">部品</a>
+        <a href="compare.html">比較テスト</a>
+        <a href="layout.html">レイアウト</a>
+        <a href="workflow.html" aria-current="page">実用例</a>
+        <a href="rules.html">基準</a>
+      </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>実用例：備品の返却を記録する</h1>
+      <p class="lead">従来のフォームとタップ中心の画面で、同じ内容を記録して比べます。3件の課題を終えると、時間、間違い、操作の回数が残ります。</p>
+      <div id="mode" class="controls"></div>
+      <section class="panel" id="task" hidden></section>
+      <div id="screen" style="margin-block:20px"></div>
+      <section class="panel" aria-labelledby="wr"><h2 id="wr">記録</h2><div id="table" class="table-wrap"></div></section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,532 @@
+[
+ {
+  "value": "cable",
+  "label": "ケーブル・電源",
+  "children": [
+   {
+    "value": "cable-01",
+    "label": "延長コード 3m",
+    "kana": "えんちょうこーど"
+   },
+   {
+    "value": "cable-02",
+    "label": "延長コード 5m",
+    "kana": "えんちょうこーど"
+   },
+   {
+    "value": "cable-03",
+    "label": "延長コード 10m",
+    "kana": "えんちょうこーど"
+   },
+   {
+    "value": "cable-04",
+    "label": "電源タップ 4口",
+    "kana": "でんげんたっぷ"
+   },
+   {
+    "value": "cable-05",
+    "label": "電源タップ 6口",
+    "kana": "でんげんたっぷ"
+   },
+   {
+    "value": "cable-06",
+    "label": "コードリール 30m",
+    "kana": "こーどりーる"
+   },
+   {
+    "value": "cable-07",
+    "label": "USB充電器",
+    "kana": "じゅうでんき"
+   },
+   {
+    "value": "cable-08",
+    "label": "モバイルバッテリー",
+    "kana": "もばいるばってりー"
+   },
+   {
+    "value": "cable-09",
+    "label": "HDMIケーブル 2m",
+    "kana": "えいちでぃーえむあい"
+   },
+   {
+    "value": "cable-10",
+    "label": "HDMIケーブル 5m",
+    "kana": "えいちでぃーえむあい"
+   },
+   {
+    "value": "cable-11",
+    "label": "LANケーブル 3m",
+    "kana": "らん"
+   },
+   {
+    "value": "cable-12",
+    "label": "LANケーブル 10m",
+    "kana": "らん"
+   },
+   {
+    "value": "cable-13",
+    "label": "USB-Cケーブル",
+    "kana": "ゆーえすびーしー"
+   },
+   {
+    "value": "cable-14",
+    "label": "USB-Aケーブル",
+    "kana": "ゆーえすびーえー"
+   },
+   {
+    "value": "cable-15",
+    "label": "音声ケーブル",
+    "kana": "おんせい"
+   },
+   {
+    "value": "cable-16",
+    "label": "マイクケーブル 5m",
+    "kana": "まいく"
+   },
+   {
+    "value": "cable-17",
+    "label": "変換アダプター",
+    "kana": "へんかんあだぷたー"
+   },
+   {
+    "value": "cable-18",
+    "label": "ACアダプター 12V",
+    "kana": "えーしー"
+   },
+   {
+    "value": "cable-19",
+    "label": "ACアダプター 19V",
+    "kana": "えーしー"
+   },
+   {
+    "value": "cable-20",
+    "label": "電池 単3",
+    "kana": "でんち"
+   }
+  ]
+ },
+ {
+  "value": "av",
+  "label": "映像・音響",
+  "children": [
+   {
+    "value": "av-01",
+    "label": "プロジェクター",
+    "kana": "ぷろじぇくたー"
+   },
+   {
+    "value": "av-02",
+    "label": "スクリーン 80型",
+    "kana": "すくりーん"
+   },
+   {
+    "value": "av-03",
+    "label": "スクリーン 100型",
+    "kana": "すくりーん"
+   },
+   {
+    "value": "av-04",
+    "label": "ワイヤレスマイク",
+    "kana": "わいやれすまいく"
+   },
+   {
+    "value": "av-05",
+    "label": "有線マイク",
+    "kana": "ゆうせんまいく"
+   },
+   {
+    "value": "av-06",
+    "label": "ピンマイク",
+    "kana": "ぴんまいく"
+   },
+   {
+    "value": "av-07",
+    "label": "マイクスタンド",
+    "kana": "まいくすたんど"
+   },
+   {
+    "value": "av-08",
+    "label": "スピーカー 小",
+    "kana": "すぴーかー"
+   },
+   {
+    "value": "av-09",
+    "label": "スピーカー 大",
+    "kana": "すぴーかー"
+   },
+   {
+    "value": "av-10",
+    "label": "ミキサー",
+    "kana": "みきさー"
+   },
+   {
+    "value": "av-11",
+    "label": "ビデオカメラ",
+    "kana": "びでおかめら"
+   },
+   {
+    "value": "av-12",
+    "label": "デジタルカメラ",
+    "kana": "でじたるかめら"
+   },
+   {
+    "value": "av-13",
+    "label": "三脚 小",
+    "kana": "さんきゃく"
+   },
+   {
+    "value": "av-14",
+    "label": "三脚 大",
+    "kana": "さんきゃく"
+   },
+   {
+    "value": "av-15",
+    "label": "照明ライト",
+    "kana": "しょうめいらいと"
+   },
+   {
+    "value": "av-16",
+    "label": "モニター 24型",
+    "kana": "もにたー"
+   },
+   {
+    "value": "av-17",
+    "label": "モニター 32型",
+    "kana": "もにたー"
+   },
+   {
+    "value": "av-18",
+    "label": "ヘッドホン",
+    "kana": "へっどほん"
+   },
+   {
+    "value": "av-19",
+    "label": "リモコン",
+    "kana": "りもこん"
+   },
+   {
+    "value": "av-20",
+    "label": "レーザーポインター",
+    "kana": "れーざーぽいんたー"
+   }
+  ]
+ },
+ {
+  "value": "tool",
+  "label": "工具",
+  "children": [
+   {
+    "value": "tool-01",
+    "label": "ドライバーセット",
+    "kana": "どらいばー"
+   },
+   {
+    "value": "tool-02",
+    "label": "電動ドライバー",
+    "kana": "でんどうどらいばー"
+   },
+   {
+    "value": "tool-03",
+    "label": "六角レンチ",
+    "kana": "ろっかくれんち"
+   },
+   {
+    "value": "tool-04",
+    "label": "モンキーレンチ",
+    "kana": "もんきーれんち"
+   },
+   {
+    "value": "tool-05",
+    "label": "ペンチ",
+    "kana": "ぺんち"
+   },
+   {
+    "value": "tool-06",
+    "label": "ニッパー",
+    "kana": "にっぱー"
+   },
+   {
+    "value": "tool-07",
+    "label": "ハンマー",
+    "kana": "はんまー"
+   },
+   {
+    "value": "tool-08",
+    "label": "のこぎり",
+    "kana": "のこぎり"
+   },
+   {
+    "value": "tool-09",
+    "label": "カッター",
+    "kana": "かったー"
+   },
+   {
+    "value": "tool-10",
+    "label": "はさみ",
+    "kana": "はさみ"
+   },
+   {
+    "value": "tool-11",
+    "label": "巻き尺 5m",
+    "kana": "まきじゃく"
+   },
+   {
+    "value": "tool-12",
+    "label": "巻き尺 10m",
+    "kana": "まきじゃく"
+   },
+   {
+    "value": "tool-13",
+    "label": "水平器",
+    "kana": "すいへいき"
+   },
+   {
+    "value": "tool-14",
+    "label": "脚立 3段",
+    "kana": "きゃたつ"
+   },
+   {
+    "value": "tool-15",
+    "label": "脚立 5段",
+    "kana": "きゃたつ"
+   },
+   {
+    "value": "tool-16",
+    "label": "テスター",
+    "kana": "てすたー"
+   },
+   {
+    "value": "tool-17",
+    "label": "懐中電灯",
+    "kana": "かいちゅうでんとう"
+   },
+   {
+    "value": "tool-18",
+    "label": "作業手袋",
+    "kana": "さぎょうてぶくろ"
+   },
+   {
+    "value": "tool-19",
+    "label": "保護メガネ",
+    "kana": "ほごめがね"
+   },
+   {
+    "value": "tool-20",
+    "label": "工具箱",
+    "kana": "こうぐばこ"
+   }
+  ]
+ },
+ {
+  "value": "furniture",
+  "label": "机・いす・掲示",
+  "children": [
+   {
+    "value": "furniture-01",
+    "label": "長机",
+    "kana": "ながづくえ"
+   },
+   {
+    "value": "furniture-02",
+    "label": "折りたたみ机",
+    "kana": "おりたたみづくえ"
+   },
+   {
+    "value": "furniture-03",
+    "label": "パイプいす",
+    "kana": "ぱいぷいす"
+   },
+   {
+    "value": "furniture-04",
+    "label": "スタッキングチェア",
+    "kana": "すたっきんぐちぇあ"
+   },
+   {
+    "value": "furniture-05",
+    "label": "ホワイトボード 大",
+    "kana": "ほわいとぼーど"
+   },
+   {
+    "value": "furniture-06",
+    "label": "ホワイトボード 小",
+    "kana": "ほわいとぼーど"
+   },
+   {
+    "value": "furniture-07",
+    "label": "パーティション",
+    "kana": "ぱーてぃしょん"
+   },
+   {
+    "value": "furniture-08",
+    "label": "演台",
+    "kana": "えんだい"
+   },
+   {
+    "value": "furniture-09",
+    "label": "掲示板",
+    "kana": "けいじばん"
+   },
+   {
+    "value": "furniture-10",
+    "label": "案内スタンド",
+    "kana": "あんないすたんど"
+   },
+   {
+    "value": "furniture-11",
+    "label": "ポスタースタンド",
+    "kana": "ぽすたーすたんど"
+   },
+   {
+    "value": "furniture-12",
+    "label": "名札立て",
+    "kana": "なふだたて"
+   },
+   {
+    "value": "furniture-13",
+    "label": "テーブルクロス",
+    "kana": "てーぶるくろす"
+   },
+   {
+    "value": "furniture-14",
+    "label": "傘立て",
+    "kana": "かさたて"
+   },
+   {
+    "value": "furniture-15",
+    "label": "ごみ箱",
+    "kana": "ごみばこ"
+   },
+   {
+    "value": "furniture-16",
+    "label": "台車 小",
+    "kana": "だいしゃ"
+   },
+   {
+    "value": "furniture-17",
+    "label": "台車 大",
+    "kana": "だいしゃ"
+   },
+   {
+    "value": "furniture-18",
+    "label": "コンテナ",
+    "kana": "こんてな"
+   },
+   {
+    "value": "furniture-19",
+    "label": "収納ケース",
+    "kana": "しゅうのうけーす"
+   },
+   {
+    "value": "furniture-20",
+    "label": "ベンチ",
+    "kana": "べんち"
+   }
+  ]
+ },
+ {
+  "value": "outdoor",
+  "label": "屋外・安全",
+  "children": [
+   {
+    "value": "outdoor-01",
+    "label": "テント 2×3m",
+    "kana": "てんと"
+   },
+   {
+    "value": "outdoor-02",
+    "label": "テント 3×6m",
+    "kana": "てんと"
+   },
+   {
+    "value": "outdoor-03",
+    "label": "テント用おもり",
+    "kana": "てんとようおもり"
+   },
+   {
+    "value": "outdoor-04",
+    "label": "ブルーシート",
+    "kana": "ぶるーしーと"
+   },
+   {
+    "value": "outdoor-05",
+    "label": "クーラーボックス",
+    "kana": "くーらーぼっくす"
+   },
+   {
+    "value": "outdoor-06",
+    "label": "ウォータージャグ",
+    "kana": "うぉーたーじゃぐ"
+   },
+   {
+    "value": "outdoor-07",
+    "label": "発電機",
+    "kana": "はつでんき"
+   },
+   {
+    "value": "outdoor-08",
+    "label": "投光器",
+    "kana": "とうこうき"
+   },
+   {
+    "value": "outdoor-09",
+    "label": "カラーコーン",
+    "kana": "からーこーん"
+   },
+   {
+    "value": "outdoor-10",
+    "label": "コーンバー",
+    "kana": "こーんばー"
+   },
+   {
+    "value": "outdoor-11",
+    "label": "ロープ 10m",
+    "kana": "ろーぷ"
+   },
+   {
+    "value": "outdoor-12",
+    "label": "ロープ 30m",
+    "kana": "ろーぷ"
+   },
+   {
+    "value": "outdoor-13",
+    "label": "拡声器",
+    "kana": "かくせいき"
+   },
+   {
+    "value": "outdoor-14",
+    "label": "トランシーバー",
+    "kana": "とらんしーばー"
+   },
+   {
+    "value": "outdoor-15",
+    "label": "誘導棒",
+    "kana": "ゆうどうぼう"
+   },
+   {
+    "value": "outdoor-16",
+    "label": "救急箱",
+    "kana": "きゅうきゅうばこ"
+   },
+   {
+    "value": "outdoor-17",
+    "label": "消火器",
+    "kana": "しょうかき"
+   },
+   {
+    "value": "outdoor-18",
+    "label": "ヘルメット",
+    "kana": "へるめっと"
+   },
+   {
+    "value": "outdoor-19",
+    "label": "雨具",
+    "kana": "あまぐ"
+   },
+   {
+    "value": "outdoor-20",
+    "label": "腕章",
+    "kana": "わんしょう"
+   }
+  ]
+ }
+]

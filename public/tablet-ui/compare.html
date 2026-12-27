@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>比較テスト | タブレットUI</title>
+    <meta name="description" content="ボタンの大きさ、選び方、数の入れ方を測って比べます。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="lib/tokens.css" />
+    <link rel="stylesheet" href="lib/components.css" />
+    <link rel="stylesheet" href="lib/layout.css" />
+    <link rel="stylesheet" href="css/site.css" />
+    <script type="module" src="js/compare.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-in">
+      <a class="back" href="../">← サンプル一覧</a>
+      <nav class="nav" aria-label="タブレットUI">
+        <a href="./">入口</a>
+        <a href="parts.html">部品</a>
+        <a href="compare.html" aria-current="page">比較テスト</a>
+        <a href="layout.html">レイアウト</a>
+        <a href="workflow.html">実用例</a>
+        <a href="rules.html">基準</a>
+      </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>比較テスト</h1>
+      <p class="lead">方法を選んで始めると、出された課題を続けてこなすだけで記録が残ります。慣れの影響を減らすため、順番を変えて2回以上測ると確かです。</p>
+      <div id="tests"></div>
+      <div class="test">
+        <div class="panel stack" id="setup"></div>
+        <div class="panel arena" id="arena"></div>
+      </div>
+      <section class="panel" aria-labelledby="rh">
+        <h2 id="rh">記録</h2>
+        <p class="sub" id="note"></p>
+        <div id="shots" class="shots"></div>
+        <div class="table-wrap" id="table"></div>
+      </section>
+    </main>
+  </body>
+</html>

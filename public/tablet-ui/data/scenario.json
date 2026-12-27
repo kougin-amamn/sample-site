@@ -1,0 +1,175 @@
+{
+ "results": [
+  {
+   "value": "ok",
+   "label": "正常"
+  },
+  {
+   "value": "broken",
+   "label": "破損"
+  },
+  {
+   "value": "missing",
+   "label": "部品が足りない"
+  }
+ ],
+ "reasons": [
+  {
+   "value": "scratch",
+   "label": "本体の傷"
+  },
+  {
+   "value": "cable",
+   "label": "ケーブルの傷"
+  },
+  {
+   "value": "power",
+   "label": "電源が入らない"
+  },
+  {
+   "value": "dirt",
+   "label": "汚れ"
+  },
+  {
+   "value": "part",
+   "label": "付属品がない"
+  },
+  {
+   "value": "other",
+   "label": "その他"
+  }
+ ],
+ "inspect": [
+  {
+   "value": "ok",
+   "label": "正常"
+  },
+  {
+   "value": "review",
+   "label": "要確認"
+  },
+  {
+   "value": "na",
+   "label": "対象外"
+  }
+ ],
+ "targets": [
+  {
+   "id": "t1",
+   "name": "非常灯",
+   "place": "1階 玄関"
+  },
+  {
+   "id": "t2",
+   "name": "消火器",
+   "place": "1階 廊下"
+  },
+  {
+   "id": "t3",
+   "name": "誘導灯",
+   "place": "1階 階段"
+  },
+  {
+   "id": "t4",
+   "name": "換気扇",
+   "place": "2階 給湯室"
+  },
+  {
+   "id": "t5",
+   "name": "分電盤",
+   "place": "2階 倉庫"
+  },
+  {
+   "id": "t6",
+   "name": "火災報知器",
+   "place": "2階 会議室"
+  }
+ ],
+ "findings": [
+  {
+   "value": "light",
+   "label": "点灯しない"
+  },
+  {
+   "value": "crack",
+   "label": "割れ・傷"
+  },
+  {
+   "value": "dirt",
+   "label": "汚れ"
+  },
+  {
+   "value": "noise",
+   "label": "異音"
+  },
+  {
+   "value": "label",
+   "label": "表示が読めない"
+  },
+  {
+   "value": "other",
+   "label": "その他"
+  }
+ ],
+ "tasks": [
+  {
+   "item": "cable-02",
+   "count": 3,
+   "result": "broken",
+   "reason": "cable",
+   "day": "today"
+  },
+  {
+   "item": "furniture-03",
+   "count": 24,
+   "result": "ok",
+   "reason": null,
+   "day": "today"
+  },
+  {
+   "item": "av-04",
+   "count": 2,
+   "result": "missing",
+   "reason": "part",
+   "day": "yesterday"
+  }
+ ],
+ "plugs": [
+  {
+   "value": "usbc",
+   "label": "小さい楕円",
+   "note": "USB-C",
+   "image": "thumbs/plug-usbc.svg"
+  },
+  {
+   "value": "usba",
+   "label": "平たい四角",
+   "note": "USB-A",
+   "image": "thumbs/plug-usba.svg"
+  },
+  {
+   "value": "hdmi",
+   "label": "横長の台形",
+   "note": "HDMI",
+   "image": "thumbs/plug-hdmi.svg"
+  },
+  {
+   "value": "lan",
+   "label": "つめ付きの四角",
+   "note": "LAN",
+   "image": "thumbs/plug-lan.svg"
+  },
+  {
+   "value": "dc",
+   "label": "丸い穴",
+   "note": "DCプラグ",
+   "image": "thumbs/plug-dc.svg"
+  },
+  {
+   "value": "audio",
+   "label": "細い棒",
+   "note": "3.5mm音声",
+   "image": "thumbs/plug-audio.svg"
+  }
+ ]
+}

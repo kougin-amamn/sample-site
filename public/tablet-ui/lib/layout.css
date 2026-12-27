@@ -1,0 +1,19 @@
+/* 割り当てられた幅に合わせて組み替わるレイアウト。画面幅ではなく .tui-frame の幅で決まる */
+.tui-frame { container: tui-frame / inline-size; min-inline-size: 0; }
+.tui-panes { display: grid; gap: var(--ui-gap-group); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.tui-pane { min-inline-size: 0; padding: var(--ui-padding); border-radius: var(--ui-radius); background: var(--ui-surface); }
+.tui-stack { display: grid; gap: calc(var(--ui-gap-group) * 1.5); grid-template-columns: minmax(0, 1fr); }
+.tui-only-narrow { display: inline-flex; }
+
+/* 狭い幅の「一覧＋詳細」は、どちらか片方だけを見せる */
+@container tui-frame (max-width: 599.98px) {
+  .tui-panes[data-view="list"] > [data-pane="detail"], .tui-panes[data-view="detail"] > [data-pane="list"] { display: none; }
+}
+@container tui-frame (min-width: 600px) {
+  .tui-panes[data-layout="list-detail"] { grid-template-columns: minmax(13rem, 2fr) minmax(0, 3fr); }
+  .tui-only-narrow { display: none; }
+}
+@container tui-frame (min-width: 840px) {
+  .tui-panes[data-layout="list-detail"] { grid-template-columns: minmax(18rem, 1fr) minmax(0, 2fr); }
+  .tui-panes[data-layout="supporting"] { grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); }
+}

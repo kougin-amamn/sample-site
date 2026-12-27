@@ -1,0 +1,184 @@
+{
+ "groups": [
+  {
+   "title": "ボタンと余白",
+   "items": [
+    {
+     "id": "target-min",
+     "label": "押せる場所の最小の高さ・幅",
+     "initial": 48,
+     "min": 24,
+     "max": 96,
+     "step": 4,
+     "unit": "px",
+     "cssVar": "--ui-target-min",
+     "use": "補助の操作、チップ、切り替え"
+    },
+    {
+     "id": "target-normal",
+     "label": "ふだんの操作の高さ",
+     "initial": 56,
+     "min": 24,
+     "max": 96,
+     "step": 4,
+     "unit": "px",
+     "cssVar": "--ui-target-normal",
+     "use": "ボタン、入力欄、一覧の行"
+    },
+    {
+     "id": "target-primary",
+     "label": "主な操作の高さ",
+     "initial": 64,
+     "min": 24,
+     "max": 120,
+     "step": 4,
+     "unit": "px",
+     "cssVar": "--ui-target-primary",
+     "use": "保存、選択タイル、＋／−"
+    },
+    {
+     "id": "tile-min",
+     "label": "画像つきタイルの最小の高さ",
+     "initial": 80,
+     "min": 48,
+     "max": 200,
+     "step": 8,
+     "unit": "px",
+     "cssVar": "--ui-tile-min-height",
+     "use": "画像と文字を入れたタイル"
+    },
+    {
+     "id": "gap-control",
+     "label": "となり合う操作の間隔",
+     "initial": 8,
+     "min": 0,
+     "max": 32,
+     "step": 2,
+     "unit": "px",
+     "cssVar": "--ui-gap-control",
+     "use": ""
+    },
+    {
+     "id": "gap-group",
+     "label": "操作のまとまりの間隔",
+     "initial": 16,
+     "min": 8,
+     "max": 48,
+     "step": 4,
+     "unit": "px",
+     "cssVar": "--ui-gap-group",
+     "use": ""
+    },
+    {
+     "id": "padding",
+     "label": "パネルの内側の余白",
+     "initial": 20,
+     "min": 8,
+     "max": 40,
+     "step": 4,
+     "unit": "px",
+     "cssVar": "--ui-padding",
+     "use": ""
+    },
+    {
+     "id": "font-button",
+     "label": "ボタンの文字",
+     "initial": 17,
+     "min": 14,
+     "max": 24,
+     "step": 1,
+     "unit": "px",
+     "cssVar": "--ui-font-button",
+     "use": "16pxを標準とした大きさ"
+    },
+    {
+     "id": "radius",
+     "label": "角の丸み",
+     "initial": 12,
+     "min": 0,
+     "max": 32,
+     "step": 2,
+     "unit": "px",
+     "cssVar": "--ui-radius",
+     "use": ""
+    }
+   ]
+  },
+  {
+   "title": "候補の数で選び方を変える境目",
+   "items": [
+    {
+     "id": "choice-direct",
+     "label": "横並びのボタンで見せる上限",
+     "initial": 4,
+     "min": 2,
+     "max": 8,
+     "step": 1,
+     "unit": "件",
+     "cssVar": "",
+     "use": "これを超えたらタイルや一覧"
+    },
+    {
+     "id": "choice-tile",
+     "label": "全部を並べて見せる上限",
+     "initial": 12,
+     "min": 4,
+     "max": 30,
+     "step": 1,
+     "unit": "件",
+     "cssVar": "",
+     "use": "これを超えたら分類や絞り込み"
+    },
+    {
+     "id": "choice-group",
+     "label": "分類だけで選ばせる上限",
+     "initial": 50,
+     "min": 10,
+     "max": 200,
+     "step": 5,
+     "unit": "件",
+     "cssVar": "",
+     "use": "これを超えたら検索と履歴を足す"
+    }
+   ]
+  },
+  {
+   "title": "画面を組み替える幅",
+   "items": [
+    {
+     "id": "bp-two",
+     "label": "2列にし始める幅",
+     "initial": 600,
+     "min": 480,
+     "max": 900,
+     "step": 20,
+     "unit": "px",
+     "cssVar": "",
+     "use": "これより狭いときは一覧と詳細を切り替え"
+    },
+    {
+     "id": "bp-side",
+     "label": "一覧と詳細を常に並べる幅",
+     "initial": 840,
+     "min": 600,
+     "max": 1100,
+     "step": 20,
+     "unit": "px",
+     "cssVar": "",
+     "use": "補助の欄も横に置く"
+    },
+    {
+     "id": "bp-wide",
+     "label": "3列目を足してよい幅",
+     "initial": 1200,
+     "min": 900,
+     "max": 1600,
+     "step": 20,
+     "unit": "px",
+     "cssVar": "",
+     "use": ""
+    }
+   ]
+  }
+ ]
+}

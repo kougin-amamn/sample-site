@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>タブレットUIの基準づくり</title>
+    <meta name="description" content="タブレット向けの操作部品を指で試し、測り、基準を決めるためのサンプル集です。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="lib/tokens.css" />
+    <link rel="stylesheet" href="lib/components.css" />
+    <link rel="stylesheet" href="lib/layout.css" />
+    <link rel="stylesheet" href="css/site.css" />
+    <script type="module" src="js/index.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-in">
+      <a class="back" href="../">← サンプル一覧</a>
+      <nav class="nav" aria-label="タブレットUI">
+        <a href="./" aria-current="page">入口</a>
+        <a href="parts.html">部品</a>
+        <a href="compare.html">比較テスト</a>
+        <a href="layout.html">レイアウト</a>
+        <a href="workflow.html">実用例</a>
+        <a href="rules.html">基準</a>
+      </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>指で試して、タブレットUIの基準を決める</h1>
+      <p class="lead">部品と画面の作り方を見本で触り、押し間違いと時間を測り、数値と規定の採否を決めます。決めた大きさは、すべての見本にすぐ反映されます。</p>
+      <section class="panel">
+        <h2>いつもの持ち方で、1つずつ押してください</h2>
+        <p class="sub">四角は実際の大きさです。オレンジの点が、触れたと判定された場所です。</p>
+        <div class="pads" id="pads"></div>
+        <p class="value" id="padResult" role="status">まだ押していません。</p>
+      </section>
+      <ul class="steps">
+        <li><a href="parts.html"><b>部品を触る</b><span>ボタン、選択、数、条件つきの項目など15種類の見本です。</span></a></li>
+        <li><a href="compare.html"><b>比べて測る</b><span>ボタンの大きさ、選び方、数の入れ方を、押し間違いと時間で比べます。</span><em id="nResults"></em></a></li>
+        <li><a href="layout.html"><b>並べ方を見る</b><span>幅を変えて、一覧と詳細や、続けて入力する画面の組み替わりを確かめます。</span></a></li>
+        <li><a href="workflow.html"><b>実用例で比べる</b><span>備品の返却記録を、従来のフォームとタップ中心の画面で比べます。</span></a></li>
+        <li><a href="rules.html"><b>基準を決める</b><span>数値と40の規定の採否を記録し、基準書として書き出します。</span><em id="nRules"></em></a></li>
+      </ul>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+/* 共通の値（デザイントークン）。大きさの値は「基準」ページで決めた数値が上書きする */
+:root {
+  --ui-target-min: 48px;
+  --ui-target-normal: 56px;
+  --ui-target-primary: 64px;
+  --ui-tile-min-height: 80px;
+  --ui-gap-control: 8px;
+  --ui-gap-group: 16px;
+  --ui-padding: 20px;
+  --ui-font-body: 1rem;
+  --ui-font-button: 1.0625rem;
+  --ui-radius: 12px;
+
+  --ui-bg: #e4e9e7;
+  --ui-surface: #fbfcfb;
+  --ui-sunken: #d6dedb;
+  --ui-text: #14211f;
+  --ui-text-sub: #475653;
+  --ui-line: #73827e;
+  --ui-line-soft: #c3cdca;
+  --ui-accent: #0b5c55;
+  --ui-on-accent: #ffffff;
+  --ui-selected: #cfe9e3;
+  --ui-focus: #0a4fd6;
+  --ui-error: #a8231b;
+  --ui-error-bg: #fbe6e3;
+  --ui-ok: #17653a;
+  --ui-mark: #d9480f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ui-bg: #131a19;
+    --ui-surface: #1e2826;
+    --ui-sunken: #2a3634;
+    --ui-text: #e8efed;
+    --ui-text-sub: #aab8b4;
+    --ui-line: #82928e;
+    --ui-line-soft: #3b4946;
+    --ui-accent: #7fd3c5;
+    --ui-on-accent: #0a211e;
+    --ui-selected: #1d4a44;
+    --ui-focus: #9dbdff;
+    --ui-error: #ff9c92;
+    --ui-error-bg: #46211e;
+    --ui-ok: #84d8a4;
+    --ui-mark: #ff8a4c;
+    color-scheme: dark;
+  }
+}

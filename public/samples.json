@@ -312,5 +312,22 @@
       "shun-goyomi/thumbs/autumn.jpg",
       "shun-goyomi/thumbs/winter.jpg"
     ]
+  },
+  {
+    "slug": "tablet-ui",
+    "title": "タブレットUIの基準づくり",
+    "desc": "タブレット向けのボタン・選択・数の入力・画面の並べ方を指で試し、押し間違いや時間を測って、UIの規約・基準を決めるサンプル集です。決めた数値はすべての見本に反映され、基準書として書き出せます。",
+    "tags": [
+      "タブレット",
+      "UI",
+      "アクセシビリティ",
+      "JSON"
+    ],
+    "thumbs": [
+      "tablet-ui/thumbs/size.svg",
+      "tablet-ui/thumbs/choice.svg",
+      "tablet-ui/thumbs/stepper.svg",
+      "tablet-ui/thumbs/panes.svg"
+    ]
   }
 ]
