@@ -99,7 +99,7 @@ export class Display {
     let k = 1;
     if (two) { this.ipdScale = comfortScale(2 * Math.hypot(...half), z, this.world.depth, this.cfg.stereo.comfortDeg / Math.max(1, zoom)) * this.eyeGap; k = Math.min(1.2, this.ipdScale); }
     const s = eye === 'right' ? 1 : eye === 'left' ? -1 : 0;
-    const at = q => [(head[0] + half[0] * q) * g, (head[1] + half[1] * q) * g, z];
+    const at = q => [head[0] * g + half[0] * q, head[1] * g + half[1] * q, z];   // 動きの強さは頭の移動だけに掛ける
     if (two) { this.setCam(this.cams[0], at(-k)); this.setCam(this.cams[1], at(k)); } else this.setCam(this.cams[0], at(s));
     if (!two) { this.r.setRenderTarget(null); this.r.render(this.scene, this.cams[0]); return; }
     for (let i = 0; i < 2; i++) { this.r.setRenderTarget(this.rt[i]); this.r.render(this.scene, this.cams[i]); }

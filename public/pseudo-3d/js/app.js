@@ -9,8 +9,11 @@ const [CFG, DEV, SCENE] = await Promise.all(['config', 'devices', 'scene'].map(n
 const T = CFG.track, KEY = 'pseudo3d.v1';
 
 /* ---------- 保存する設定 ---------- */
-let S = { mode: 'mono', eye: 'both', scene: 'torii', depth: 1, near: CFG.near.mode, zoom: CFG.near.zoom, walk: CFG.near.walk, glasses: false, glassFace: 0, eyeGap: 1, gain: 1, focalK: 1, front: {}, sizes: {}, lens: { ...CFG.lens }, meter: false, cam: false };
-try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) S = { ...S, ...o, lens: { ...S.lens, ...o.lens } }; } catch {}
+let S = { mode: 'mono', eye: 'both', scene: 'torii', v: 2, depth: CFG.view.depth, near: CFG.near.mode, zoom: CFG.near.zoom, walk: CFG.near.walk, glasses: false, glassFace: 0, eyeGap: 1, gain: 1, focalK: 1, front: {}, sizes: {}, lens: { ...CFG.lens }, meter: false, cam: false };
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) {
+  if (!o.v) { if (o.depth === 1) delete o.depth; if (o.zoom === 1) delete o.zoom; }   // 前の標準のままなら、控えめにした新しい標準に合わせる
+  S = { ...S, ...o, v: 2, lens: { ...S.lens, ...o.lens } };
+} } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 let test = '0';
 
