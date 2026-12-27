@@ -1,0 +1,15 @@
+{
+  "depth": 46,
+  "exposure": 1.15,
+  "fog": { "color": "#54605c", "near": 42, "far": 120 },
+  "sky": "#22343f",
+  "skyStops": [[0, "#182833"], [0.45, "#2b4350"], [0.72, "#5d6f6e"], [0.86, "#b08a62"], [0.9, "#c99a66"], [1, "#6b6a55"]],
+  "light": { "skyColor": "#a9c7d6", "groundColor": "#3a2a1c", "hemi": 1.5, "sunColor": "#ffd9a8", "sun": 3.4, "sunDir": [-0.45, 1.0, 0.55] },
+  "gates": { "count": 11, "first": -3.2, "last": -41, "pillar": 0.05, "red": "#c93a1f", "black": "#1a1614" },
+  "trees": { "count": 34, "color": "#4b3a2d" },
+  "lanterns": { "every": 2, "radius": 0.62, "color": "#ffb457" },
+  "leaves": { "count": 64, "size": 0.42, "front": 5, "back": -30, "colors": ["#e8622a", "#f0a22e", "#c8341d", "#f4c84a"], "fall": 0.9 },
+  "path": { "stone": "#8b8a83", "joint": "#3c3d38", "moss": "#3d4b2c" },
+  "frame": "#241a13",
+  "grid": { "cell": 1, "wall": "#e9e6dd", "line": "#7d7a70", "ball": ["#2f6fd6", "#f2b705", "#1f9e6e", "#e0442b", "#ffffff"] }
+}

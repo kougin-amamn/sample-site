@@ -1,0 +1,8 @@
+[
+  { "match": "iPhone", "dpr": 3, "ppi": 460 },
+  { "match": "iPhone", "dpr": 2, "ppi": 326 },
+  { "match": "iPad", "dpr": 2, "shortSide": 744, "ppi": 326 },
+  { "match": "iPad", "dpr": 2, "ppi": 264 },
+  { "match": "Android", "cssPpi": 160 },
+  { "match": "", "cssPpi": 96 }
+]

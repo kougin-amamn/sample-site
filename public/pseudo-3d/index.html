@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#16211f" />
+    <title>疑似3Dディスプレイ</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three/three.module.min.js" } }
+    </script>
+  </head>
+  <body>
+    <canvas id="view" aria-label="画面の奥に続く鳥居の景色"></canvas>
+    <video id="cam" playsinline muted hidden></video>
+
+    <div id="meter" class="meter" hidden></div>
+
+    <section id="intro" class="intro">
+      <h1>疑似3Dディスプレイ</h1>
+      <p>目の位置をカメラで測り、そこから見える景色を描きます。画面が、奥へ続く窓になります。</p>
+      <div class="row">
+        <button id="startCam" class="main">カメラで始める</button>
+        <button id="startTouch">指で試す</button>
+      </div>
+      <p class="small">映像はこの端末の中だけで処理します。<a class="back" href="../">サンプル一覧</a></p>
+    </section>
+
+    <p id="toast" class="toast" role="status" hidden></p>
+    <button id="open" class="open" aria-expanded="false" aria-controls="panel" hidden>設定</button>
+
+    <section id="panel" class="panel" aria-label="設定" hidden>
+      <div class="phead"><h2>設定</h2><button id="close">閉じる</button></div>
+
+      <fieldset>
+        <legend>映し方</legend>
+        <div class="seg" data-key="mode">
+          <button data-v="mono">そのまま</button><button data-v="anaglyph">赤青メガネ</button><button data-v="lens">レンズシート</button><button data-v="sbs">左右ならび</button>
+        </div>
+        <p id="modeNote" class="small"></p>
+      </fieldset>
+
+      <fieldset id="eyeSet">
+        <legend>見る目</legend>
+        <div class="seg" data-key="eye"><button data-v="both">両目</button><button data-v="right">右目だけ</button><button data-v="left">左目だけ</button></div>
+        <p class="small">片目をつぶり、開けている目を選ぶと、奥行きがいちばんはっきりします。</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>景色</legend>
+        <div class="seg" data-key="scene"><button data-v="torii">千本鳥居</button><button data-v="grid">方眼の箱</button></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>見え方</legend>
+        <label>奥行きの強さ<input type="range" data-num="depth" min="0.5" max="2" step="0.05" /><output></output></label>
+        <label id="gapRow">左右の目の差<input type="range" data-num="eyeGap" min="0" max="2" step="0.05" /><output></output></label>
+        <label>反応の速さ<input type="range" data-num="gain" min="0.4" max="3" step="0.1" /><output></output></label>
+      </fieldset>
+
+      <fieldset id="lensSet">
+        <legend>レンズシートの調整</legend>
+        <div class="seg" data-key="test"><button data-v="0">景色</button><button data-v="1">白黒</button><button data-v="2">赤青</button></div>
+        <p class="small">「白黒」にして、左目だけで見ると真っ白、右目だけで見ると真っ黒になるまで動かします。間隔 → 位置 → 傾き → 厚みの順が合わせやすいです。</p>
+        <label>レンズの間隔<input type="range" data-lens="pitchMm" min="0.1" max="1.5" step="0.0005" /><output></output></label>
+        <label>位置<input type="range" data-lens="offsetMm" min="-0.8" max="0.8" step="0.005" /><output></output></label>
+        <label>傾き<input type="range" data-lens="slantDeg" min="-30" max="30" step="0.05" /><output></output></label>
+        <label>厚み<input type="range" data-lens="gapMm" min="0" max="3" step="0.01" /><output></output></label>
+        <div class="seg" data-key="subpixel"><button data-v="none">有機EL</button><button data-v="rgb">液晶 RGB</button><button data-v="bgr">液晶 BGR</button></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>実物の大きさに合わせる</legend>
+        <div class="row">
+          <button id="goSize">画面の大きさ</button><button id="goDist">距離</button><button id="goFront">いまの位置を正面にする</button>
+        </div>
+        <p id="calNote" class="small"></p>
+      </fieldset>
+
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="showMeter" />計測値を出す</label>
+        <label class="chk"><input type="checkbox" id="showCam" />カメラの映像を出す</label>
+        <button id="full">全画面</button>
+      </div>
+    </section>
+
+    <dialog id="dlgSize">
+      <h2>画面の大きさ</h2>
+      <p>交通系ICカードやクレジットカードを画面に当て、枠の幅をカードの<b id="cardSideName">長い辺</b>に合わせてください。</p>
+      <div id="card"></div>
+      <div class="row"><button id="cardM" aria-label="小さく">−</button><input type="range" id="cardW" min="120" max="900" aria-label="枠の幅" /><button id="cardP" aria-label="大きく">＋</button></div>
+      <div class="row"><button id="sizeNo">やめる</button><button id="sizeOk" class="main">決定</button></div>
+    </dialog>
+
+    <dialog id="dlgDist">
+      <h2>距離</h2>
+      <p id="distHelp">A4の紙を定規の代わりにします。紙の端を画面に、反対の端を目の横に当て、長さを選んでください。2秒ほど測ります。</p>
+      <div id="distBtns" class="row"></div>
+      <table>
+        <thead><tr><th>実際</th><th>計測</th><th>ずれ</th><th>判定</th></tr></thead>
+        <tbody id="distRows"></tbody>
+      </table>
+      <p id="distMsg" class="small" role="status"></p>
+      <div class="row"><button id="distFit" disabled>この結果で補正</button><button id="distOk" class="main">閉じる</button></div>
+    </dialog>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

@@ -278,5 +278,22 @@
       "free-maps/thumbs/photo.svg",
       "free-maps/thumbs/hillshade.svg"
     ]
+  },
+  {
+    "slug": "pseudo-3d",
+    "title": "疑似3Dディスプレイ",
+    "desc": "前面カメラと傾きセンサーで目の位置を測り、画面を奥へ続く窓のように見せます。そのままの画面のほか、赤青メガネ、レンズシート、3Dモニター向けの出力に切り替えられます。距離や遅れの計測値も確かめられます。",
+    "tags": [
+      "Three.js",
+      "MediaPipe",
+      "カメラ",
+      "3D"
+    ],
+    "thumbs": [
+      "pseudo-3d/thumbs/torii.jpg",
+      "pseudo-3d/thumbs/move.jpg",
+      "pseudo-3d/thumbs/anaglyph.jpg",
+      "pseudo-3d/thumbs/grid.jpg"
+    ]
   }
 ]
