@@ -8,7 +8,7 @@ const [CFG, DEV, SCENE] = await Promise.all(['config', 'devices', 'scene'].map(n
 const T = CFG.track, KEY = 'pseudo3d.v1';
 
 /* ---------- 保存する設定 ---------- */
-let S = { mode: 'mono', eye: 'both', scene: 'torii', depth: 1, walk: CFG.walk.default, glasses: false, glassFace: 0, eyeGap: 1, gain: 1, focalK: 1, bias: [0, 0], cmPerPx: 0, lens: { ...CFG.lens }, meter: false, cam: false };
+let S = { mode: 'mono', eye: 'both', scene: 'torii', depth: 1, near: CFG.near.mode, zoom: CFG.near.zoom, walk: CFG.near.walk, glasses: false, glassFace: 0, eyeGap: 1, gain: 1, focalK: 1, bias: [0, 0], cmPerPx: 0, lens: { ...CFG.lens }, meter: false, cam: false };
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) S = { ...S, ...o, lens: { ...S.lens, ...o.lens } }; } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 let test = '0';
@@ -71,15 +71,20 @@ const NOTE = {
   lens: '画面に貼った縦筋のレンズシートで、左右の目に別の絵を届けます。シートごとに下の調整が必要です。',
   sbs: '左右の絵を並べて出します。3Dモニターの「サイド・バイ・サイド」で使います。'
 };
+const NEAR = {
+  zoom: '景色全体が、そのままの形で大きくなります。',
+  walk: '鳥居をくぐって、景色の中へ進みます。',
+  window: '本物の窓と同じです。近づくほど広く見え、物は小さくなります。'
+};
 function sync() {
-  const val = { mode: S.mode, eye: S.eye, scene: S.scene, subpixel: S.lens.subpixel, test };
+  const val = { mode: S.mode, eye: S.eye, scene: S.scene, near: S.near, subpixel: S.lens.subpixel, test };
   document.querySelectorAll('.seg').forEach(s => s.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === val[s.dataset.key]))));
   document.querySelectorAll('[data-num]').forEach(i => { i.value = S[i.dataset.num]; i.nextElementSibling.textContent = '×' + S[i.dataset.num].toFixed(2); });
   document.querySelectorAll('[data-lens]').forEach(i => { const k = i.dataset.lens; i.value = S.lens[k]; i.nextElementSibling.textContent = S.lens[k].toFixed(k === 'pitchMm' ? 4 : 2) + (k === 'slantDeg' ? '°' : 'mm'); });
   $('modeNote').textContent = NOTE[S.mode]; $('eyeSet').hidden = S.mode !== 'mono'; $('gapRow').hidden = S.mode === 'mono'; $('lensSet').hidden = S.mode !== 'lens';
   $('showMeter').checked = S.meter; $('showCam').checked = S.cam; $('glasses').checked = S.glasses; $('meter').hidden = !(S.meter && running !== 'idle'); video.hidden = !(S.cam && tracker.on);
   $('calNote').textContent = `画面 ${Ws.toFixed(1)} × ${Hs.toFixed(1)} cm（${S.cmPerPx ? '合わせ済み' : '推定'}）・距離 ${S.glasses ? (S.glassFace ? '眼鏡用に補正済み' : '眼鏡用は未補正（「距離」で合わせてください）') : S.focalK !== 1 ? '補正済み' : '未補正'}`;
-  disp.mode = S.mode; disp.depthGain = S.depth; disp.eyeGap = S.eyeGap; disp.u.test.value = S.mode === 'lens' ? +test : 0; est.setGain(S.gain);
+  disp.setMode(S.mode); $('zoomRow').hidden = S.near !== 'zoom'; $('walkRow').hidden = S.near !== 'walk'; $('nearNote').textContent = NEAR[S.near]; disp.depthGain = S.depth; disp.eyeGap = S.eyeGap; disp.u.test.value = S.mode === 'lens' ? +test : 0; est.setGain(S.gain);
 }
 document.querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const k = s.dataset.key, v = b.dataset.v;
@@ -164,7 +169,7 @@ const trail = [], drawMs = []; let meterAt = 0;
 function meter(now) {
   if (!S.meter || running === 'idle' || now - meterAt < 300) return; meterAt = now;
   const t = CFG.targets, st = tracker.stat, out = [], ln = (ok, k, v) => out.push([ok, k, v]);
-  ln(null, '距離', `${head[2].toFixed(1)} cm（${disp.fwd >= 0 ? '前へ' : '後ろへ'} ${Math.abs(disp.fwd).toFixed(0)} cm）`); const deg = (a, b) => (Math.atan2(a, b) * 180 / Math.PI).toFixed(0) + '°';
+  ln(null, '距離', `${head[2].toFixed(1)} cm${S.near === 'zoom' ? `（${disp.zoom.toFixed(2)}倍）` : ''}`); const deg = (a, b) => (Math.atan2(a, b) * 180 / Math.PI).toFixed(0) + '°';
   ln(null, '角度', `横 ${deg(head[0], head[2])}・縦 ${deg(head[1], head[2])}`);
   ln(null, '視野角', `横 ${(2 * Math.atan(Ws / 2 / head[2]) * 180 / Math.PI).toFixed(0)}°`);
   if (running === 'camera') {
@@ -177,6 +182,13 @@ function meter(now) {
   }
   ln(mean(drawMs) <= t.drawMs, '描画', `${mean(drawMs).toFixed(0)} ms`);
   $('meter').replaceChildren(...out.map(([ok, k, v]) => { const d = document.createElement('div'); [ok === null ? '' : ok === 'mid' ? '△' : ok ? '○' : '×', k, v].forEach((s, i) => { const e = document.createElement('span'); e.textContent = s; if (!i && ok !== null) e.className = ok === 'mid' ? 'mid' : ok ? 'ok' : 'ng'; d.append(e); }); return d; }));
+}
+
+/* 近づいた・離れたときの見え方 */
+function nearBy(z) {
+  if (!refZ || S.near === 'window') return {};
+  if (S.near === 'walk') return { fwd: S.walk * (refZ - z) };
+  return { z: refZ, zoom: Math.min(CFG.near.maxScale, Math.max(CFG.near.minScale, (refZ / z) ** S.zoom)) };
 }
 
 /* ---------- 毎フレーム ---------- */
@@ -196,9 +208,9 @@ function frame(now) {
   trail.push(head[0]); if (trail.length > 40) trail.shift();
   if (!calm) disp.update(dt);
   if (running === 'camera' && !darkTold && tracker.luma < CFG.camera.darkLuma) { darkTold = true; toast('部屋が暗く、カメラが遅くなっています。明るくすると滑らかになります', 6000); }
-  disp.draw(head, half, S.eye, S.lens, refZ ? S.walk * (refZ - head[2]) : 0); meter(now);
+  disp.draw(head, half, S.eye, S.lens, nearBy(head[2])); meter(now);
   // 重い端末では、描く細かさを段階的に下げる
-  if (raw < 200 && ++tune > 45) { tune = 0; const m = mean(drawMs); slow = m > 24 ? slow + 1 : 0; if (slow >= 2 && disp.scale > CFG.render.minScale) { slow = 0; disp.setScale(Math.max(CFG.render.minScale, disp.scale - .15)); } }
+  if (raw < 200 && ++tune > 45) { tune = 0; const m = mean(drawMs); slow = m > CFG.render.slowMs ? slow + 1 : 0; if (slow >= 2 && disp.scale > CFG.render.minScale) { slow = 0; disp.setScale(Math.max(CFG.render.minScale, disp.scale - .15)); } }
 }
 if (window.claude) document.querySelector('.back').hidden = true;
 disp.kind = S.scene; layout(); sync(); requestAnimationFrame(frame);
@@ -209,6 +221,7 @@ window.__pseudo3d = {
   ready: true, est, tracker, disp, S, head, renderer: disp.r, scene: disp.scene, camera: disp.cams[0],
   pause() { paused = true; }, resume() { paused = false; },
   advance(s) { disp.update(s); }, sync,
-  shot(h, hf = [T.defaultIpdCm / 2, 0, 0], fwd = 0) { disp.draw(h, hf, S.eye, S.lens, fwd); },
+  shot(h, hf = [T.defaultIpdCm / 2, 0, 0], near) { disp.draw(h, hf, S.eye, S.lens, near); }, nearBy,
+  set refZ(v) { refZ = v; },
   get screenCm() { return [Ws, Hs]; }
 };

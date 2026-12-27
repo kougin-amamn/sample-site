@@ -45,9 +45,9 @@ export const MODES = { mono: 0, anaglyph: 1, lens: 2, sbs: 3 };
 export class Display {
   constructor(canvas, cfg, sceneCfg) {
     this.cfg = cfg; this.sceneCfg = sceneCfg; this.canvas = canvas;
-    this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+    this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.r.toneMapping = THREE.NeutralToneMapping; this.r.toneMappingExposure = sceneCfg.exposure;
-    this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFSoftShadowMap; this.r.shadowMap.autoUpdate = false;
+    this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFShadowMap; this.r.shadowMap.autoUpdate = false;
     this.r.info.autoReset = false;
     this.scene = new THREE.Scene(); this.cams = [0, 1].map(() => { const c = new THREE.PerspectiveCamera(); c.matrixAutoUpdate = true; return c; });
     this.rt = [0, 1].map(() => new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: cfg.render.samples }));
@@ -56,50 +56,58 @@ export class Display {
     this.mat = new THREE.ShaderMaterial({ uniforms: this.u, vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: FRAG.replace(', exposureFix', ''), depthTest: false, depthWrite: false });
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.mat); this.quad.frustumCulled = false;
     this.post = new THREE.Scene(); this.post.add(this.quad); this.pc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    this.mode = 'mono'; this.depthGain = 1; this.eyeGap = 1; this.scale = 1; this.kind = 'torii'; this.t = 0; this.fwd = this.dx = this.dy = 0;
+    this.mode = 'mono'; this.depthGain = 1; this.eyeGap = 1; this.scale = 1; this.kind = 'torii'; this.t = 0; this.fwd = this.dx = this.dy = 0; this.zoom = 1;
   }
   resize(devW, devH, Ws, Hs) {
     this.Ws = Ws; this.Hs = Hs; this.dw = devW; this.dh = devH;
-    this.r.setPixelRatio(1); this.r.setSize(devW, devH, false); this.fitTargets(); this.rebuild();
+    this.r.setPixelRatio(1); this.fitTargets(); this.rebuild();
   }
   fitTargets() {
     const cap = Math.min(1, Math.sqrt(this.cfg.render.maxPixels / (this.dw * this.dh))) * this.scale;
-    this.rt.forEach(t => t.setSize(Math.max(2, Math.round(this.dw * cap)), Math.max(2, Math.round(this.dh * cap))));
+    const w = Math.max(2, Math.round(this.dw * cap)), h = Math.max(2, Math.round(this.dh * cap)), direct = this.mode === 'mono';
+    // そのまま映すときは画面へ直接描く。左右に分けるときは、画面は実画素のまま、左右の絵だけ細かさを下げる
+    this.r.setSize(direct ? w : this.dw, direct ? h : this.dh, false);
+    this.rt.forEach(t => t.setSize(direct ? 2 : w, direct ? 2 : h));
+  }
+  setMode(m) { if (m === this.mode) return; this.mode = m; this.fitTargets();
   }
   rebuild() {
     if (this.world) { this.scene.remove(this.world.root); this.world.dispose(); }
-    this.world = buildScene(this.kind, this.Ws, this.Hs, this.sceneCfg);
+    this.world = buildScene(this.kind, this.Ws, this.Hs, { ...this.sceneCfg, shadow: this.cfg.render.shadow });
     this.scene.add(this.world.root); this.scene.background = this.world.background; this.scene.fog = this.world.fog;
     this.r.shadowMap.needsUpdate = true; this.world.update(this.t);
   }
   setCam(cam, e) {
-    const n = e[2] * .12, f = windowFrustum(e, this.Ws, this.Hs, n);
+    const n = e[2] * .12, f = windowFrustum(e, this.Ws / this.zoom, this.Hs / this.zoom, n);
     cam.position.set(e[0] + this.dx, e[1] + this.dy, e[2] - this.fwd); cam.updateMatrixWorld();
     cam.projectionMatrix.makePerspective(f.l, f.r, f.t, f.b, n, e[2] + this.world.far * 1.1 + Math.max(0, -this.fwd));
     cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
   }
   /* head: 両目の中点、half: 中点から右目への向き、eye: 片目用のときに使う目 */
-  /* fwd: 景色の中へ進む距離（cm）。景色は動かさず、目と窓を進める */
-  draw(head, half, eye, lens, fwd = 0) {
+  /* near: 近づいたときの動き。{ fwd } 景色の中へ進む距離（cm）。目と窓を進める
+     { zoom, z } 距離 z から見た絵のまま、画面の中央を基準に zoom 倍する（窓枠は動かさない） */
+  draw(eyes, half, eye, lens, { fwd = 0, zoom = 1, z: zFix = 0 } = {}) {
+    const head = zFix ? [eyes[0] * zFix / eyes[2], eyes[1] * zFix / eyes[2], zFix] : eyes; this.zoom = zoom;
     const w = this.world; this.fwd = Math.min(Math.max(fwd, -w.back), w.front); 
     // 進むほど、目の通り道を鳥居の開口部の中央へ寄せる（梁や柱にぶつからないように）
     const p = w.aim ? Math.min(Math.max(this.fwd / w.aim.at, 0), 1) : 0, q = p * p * (3 - 2 * p);
     this.dx = w.aim ? (w.aim.x - head[0] * w.aim.keep) * q : 0; this.dy = w.aim ? (w.aim.y - head[1]) * q : 0;
-    w.win.position.set(this.dx, this.dy, -this.fwd);
+    w.win.position.set(this.dx, this.dy, -this.fwd); w.win.scale.set(1 / zoom, 1 / zoom, 1); w.air.position.copy(w.win.position);
     if (this.scene.fog) { const o = Math.max(0, -this.fwd); this.scene.fog.near = w.fogNear + o; this.scene.fog.far = w.fogFar + o; }
     const g = this.depthGain, z = head[2], two = this.mode !== 'mono';
     this.r.info.reset();
     let k = 1;
-    if (two) { this.ipdScale = comfortScale(2 * Math.hypot(...half), z, this.world.depth, this.cfg.stereo.comfortDeg) * this.eyeGap; k = Math.min(1.2, this.ipdScale); }
+    if (two) { this.ipdScale = comfortScale(2 * Math.hypot(...half), z, this.world.depth, this.cfg.stereo.comfortDeg / Math.max(1, zoom)) * this.eyeGap; k = Math.min(1.2, this.ipdScale); }
     const s = eye === 'right' ? 1 : eye === 'left' ? -1 : 0;
     const at = q => [(head[0] + half[0] * q) * g, (head[1] + half[1] * q) * g, z];
     if (two) { this.setCam(this.cams[0], at(-k)); this.setCam(this.cams[1], at(k)); } else this.setCam(this.cams[0], at(s));
-    for (let i = 0; i < (two ? 2 : 1); i++) { this.r.setRenderTarget(this.rt[i]); this.r.render(this.scene, this.cams[i]); }
+    if (!two) { this.r.setRenderTarget(null); this.r.render(this.scene, this.cams[0]); return; }
+    for (let i = 0; i < 2; i++) { this.r.setRenderTarget(this.rt[i]); this.r.render(this.scene, this.cams[i]); }
     this.r.setRenderTarget(null);
     const u = this.u; u.mode.value = MODES[this.mode];
     u.cm.value.set(this.Ws, this.Hs); u.px.value.set(this.dw, this.dh);
     // レンズの振り分けは、見え方の強さとは関係なく本当の目の位置で行う
-    u.eL.value.set(head[0] - half[0], head[1] - half[1], z); u.eR.value.set(head[0] + half[0], head[1] + half[1], z);
+    u.eL.value.set(eyes[0] - half[0], eyes[1] - half[1], eyes[2]); u.eR.value.set(eyes[0] + half[0], eyes[1] + half[1], eyes[2]);
     if (lens) { u.pitch.value = lens.pitchMm / 10; u.slant.value = Math.tan(lens.slantDeg * Math.PI / 180); u.gap.value = lens.gapMm / 10; u.lensOff.value = lens.offsetMm / 10; u.sub.value = { none: 0, rgb: 1, bgr: 2 }[lens.subpixel]; }
     this.r.render(this.post, this.pc);
   }

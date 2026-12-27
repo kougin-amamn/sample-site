@@ -2,10 +2,10 @@
   "camera": { "width": 640, "height": 480, "fps": 60, "longFovDeg": 62, "assumedLagMs": 45, "displayLagMs": 20, "slowMs": 40, "darkLuma": 55, "secondWorkerGain": 1.15 },
   "track": { "irisCm": 1.17, "defaultIpdCm": 6.3, "learnFrames": 240, "minZ": 10, "maxZ": 160, "lostHoldMs": 1500, "returnSec": 0.8, "defaultHead": [0, 0, 38], "defaultHeadPc": [0, 0, 60] },
   "filter": { "sigmaA": 150, "sigmaXY": 0.05, "sigmaZ": 0.25, "maxAhead": 0.14, "imuAhead": 0.05 },
-  "walk": { "default": 2.5, "max": 5 },
+  "near": { "mode": "zoom", "zoom": 1, "walk": 2.5, "minScale": 0.75, "maxScale": 3 },
   "stereo": { "comfortDeg": 1.5, "saturation": 0.45 },
   "lens": { "pitchMm": 0.24, "slantDeg": 0, "gapMm": 0.7, "offsetMm": 0, "subpixel": "none" },
   "calibrate": { "nearCm": 29.7, "checksCm": [21.0, 29.7, 42.0], "tolerancePct": 5, "cardMm": 85.6, "cardShortMm": 53.98 },
   "targets": { "fps": 28, "fpsOk": 20, "lagMs": 80, "drawMs": 20, "jitterMm": 1 },
-  "render": { "maxPixels": 2600000, "minScale": 0.5, "samples": 4 }
+  "render": { "maxPixels": 1600000, "slowMs": 19, "shadow": 1024, "minScale": 0.5, "samples": 4 }
 }
