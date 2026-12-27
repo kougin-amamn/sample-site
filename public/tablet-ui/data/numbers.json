@@ -12,7 +12,7 @@
      "step": 4,
      "unit": "px",
      "cssVar": "--ui-target-min",
-     "use": "補助の操作、チップ、切り替え"
+     "use": "補助の操作、チップ、切り替え。指の大きさは変わらないので固定"
     },
     {
      "id": "target-normal",
@@ -34,7 +34,11 @@
      "step": 4,
      "unit": "px",
      "cssVar": "--ui-target-primary",
-     "use": "保存、選択タイル、＋／−"
+     "use": "保存、選択タイル、＋／−",
+     "fluid": {
+      "min": 64,
+      "max": 72
+     }
     },
     {
      "id": "tile-min",
@@ -67,7 +71,11 @@
      "step": 4,
      "unit": "px",
      "cssVar": "--ui-gap-group",
-     "use": ""
+     "use": "",
+     "fluid": {
+      "min": 16,
+      "max": 24
+     }
     },
     {
      "id": "padding",
@@ -78,7 +86,11 @@
      "step": 4,
      "unit": "px",
      "cssVar": "--ui-padding",
-     "use": ""
+     "use": "",
+     "fluid": {
+      "min": 16,
+      "max": 24
+     }
     },
     {
      "id": "font-button",
@@ -89,7 +101,11 @@
      "step": 1,
      "unit": "px",
      "cssVar": "--ui-font-button",
-     "use": "16pxを標準とした大きさ"
+     "use": "16pxを標準とした大きさ",
+     "fluid": {
+      "min": 16,
+      "max": 18
+     }
     },
     {
      "id": "radius",
@@ -100,7 +116,38 @@
      "step": 2,
      "unit": "px",
      "cssVar": "--ui-radius",
-     "use": ""
+     "use": "",
+     "fluid": {
+      "min": 12,
+      "max": 20
+     }
+    }
+   ]
+  },
+  {
+   "title": "大きさを自動で変える幅",
+   "items": [
+    {
+     "id": "fluid-from",
+     "label": "下限の大きさになる幅",
+     "initial": 600,
+     "min": 320,
+     "max": 800,
+     "step": 20,
+     "unit": "px",
+     "cssVar": "",
+     "use": "枠がこれより狭いときは下限のまま"
+    },
+    {
+     "id": "fluid-to",
+     "label": "上限の大きさになる幅",
+     "initial": 1200,
+     "min": 900,
+     "max": 1600,
+     "step": 20,
+     "unit": "px",
+     "cssVar": "",
+     "use": "枠がこれより広いときは上限のまま"
     }
    ]
   },

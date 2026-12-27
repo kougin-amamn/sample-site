@@ -120,8 +120,13 @@ summary::-webkit-details-marker { display: none; }
 .number-row .state[data-decided] { color: var(--ui-ok); font-weight: 700; }
 .number-side { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .number-side .tui-field { container-type: normal; }
+.number-field { display: flex; align-items: center; gap: 8px; }
+.number-field > span { min-width: 2.5em; font-weight: 700; }
+.sizes { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; }
+.sizes dt { color: var(--ui-text-sub); font-size: .9375rem; }
+.sizes dd { margin: 0; font-size: 1.375rem; font-weight: 900; font-variant-numeric: tabular-nums; }
 .number-side .tui-label, .number-side .tui-error:empty { display: none; }
-@media (min-width: 700px) { .number-row { grid-template-columns: minmax(0, 1fr) 30rem; } }
+@media (min-width: 840px) { .number-row { grid-template-columns: minmax(0, 1fr) 33rem; } }
 .rule { display: grid; gap: 12px 24px; padding-block: 18px; border-block-end: 1px solid var(--ui-line-soft); grid-template-columns: minmax(0, 1fr); }
 .rule p { margin: 0; }
 .rule .head { font-size: .9375rem; color: var(--ui-text-sub); font-weight: 700; }

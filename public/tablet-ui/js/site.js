@@ -1,7 +1,7 @@
 import { applyNumbers, decisions, json } from './store.js';
 
 /* 全ページ共通。基準ページで決めた大きさを反映する */
-export const ready = json('data/numbers.json').then((defs) => { applyNumbers(decisions().numbers, defs); return defs; });
+export const ready = json('data/numbers.json').then((defs) => { applyNumbers(decisions(), defs); return defs; });
 export function showLoadError(e) {
   console.error(e);
   const p = document.createElement('p');

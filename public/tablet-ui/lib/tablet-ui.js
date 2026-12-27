@@ -6,5 +6,6 @@ export { createKeypad } from './keypad.js';
 export { bindConditional } from './conditional-field.js';
 export { createDependentChoice } from './dependent-choice.js';
 export { createSearchChoice, normalize } from './search-choice.js';
+export { fluidSize } from './fluid.js';
 export { createHistory } from './history.js';
 export { renderReview, toast, runBusy, confirmDialog } from './feedback.js';

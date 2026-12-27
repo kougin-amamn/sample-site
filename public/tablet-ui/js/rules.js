@@ -2,7 +2,7 @@ import { bindConditional, confirmDialog, createChoiceGroup, createStepper, el, t
 import { toMarkdown } from './export.js';
 import { seconds, summarize } from './meter.js';
 import { ready, showLoadError } from './site.js';
-import { applyNumbers, decisions, json, results, save } from './store.js';
+import { applyNumbers, cssSizes, decisions, json, results, save, setting } from './store.js';
 
 const $ = (id) => document.getElementById(id);
 const DECISIONS = [{ value: '', label: '未定' }, { value: 'adopt', label: '採用' }, { value: 'cond', label: '条件つき' }, { value: 'drop', label: '見送り' }];
@@ -25,17 +25,46 @@ function start(numbers, rules) {
     const row = el('div', { class: 'number-row' });
     const state = el('p', { class: 'state' });
     const side = el('div', { class: 'number-side' });
-    const s = createStepper(side, { ...item, label: item.label, value: d.numbers[item.id] ?? item.initial });
-    const fix = button('この値に決める', () => { d.fixed[item.id] = !d.fixed[item.id]; d.numbers[item.id] = s.value; keep(); paint(); });
-    side.append(fix);
+    const fix = button('', () => {
+      const s = setting(item, d);
+      d.fixed[item.id] = !d.fixed[item.id];
+      if (item.fluid) d.mode[item.id] = s.auto ? 'auto' : 'fixed';
+      if (s.auto) d.ranges[item.id] = { min: s.min, max: s.max }; else d.numbers[item.id] = s.value;
+      keep(); paint();
+    });
+    const changed = () => { delete d.fixed[item.id]; applyNumbers(d, numbers); keep(); paint(); };
+    const words = (s) => (s.auto ? `${s.min}〜${s.max}${item.unit}で自動` : `${s.value}${item.unit}${item.fluid ? 'で固定' : ''}`);
     function paint() {
       const on = Boolean(d.fixed[item.id]);
       state.toggleAttribute('data-decided', on);
-      state.textContent = `${on ? '決定' : '検討中'}：${s.value}${item.unit}（元の案 ${item.initial}${item.unit}）`;
+      const first = item.fluid ? `${item.fluid.min}〜${item.fluid.max}${item.unit}で自動` : `${item.initial}${item.unit}`;
+      state.textContent = `${on ? '決定' : '検討中'}：${words(setting(item, d))}（最初の案 ${first}）`;
       fix.textContent = on ? '検討中に戻す' : 'この値に決める';
     }
-    s.el.addEventListener('tui:change', () => { d.numbers[item.id] = s.value; delete d.fixed[item.id]; applyNumbers(d.numbers, numbers); keep(); paint(); });
+    function build() {
+      const s = setting(item, d);
+      const field = (text, value, onset) => {
+        const box = el('div', { class: 'number-field' }, text && el('span', { 'aria-hidden': 'true', text }));
+        const part = createStepper(box, { ...item, label: `${item.label}${text ? `の${text}` : ''}`, value });
+        part.el.addEventListener('tui:change', () => { onset(part.value); changed(); });
+        side.append(box);
+        return part;
+      };
+      side.replaceChildren();
+      if (item.fluid) {
+        const mode = createChoiceGroup(side, { legend: `${item.label}の決め方`, hideLegend: true, look: 'segment', value: s.auto ? 'auto' : 'fixed', options: [{ value: 'auto', label: '自動' }, { value: 'fixed', label: '固定' }] });
+        mode.el.addEventListener('tui:change', () => { d.mode[item.id] = mode.value; changed(); build(); side.querySelector('input:checked').focus(); });
+      }
+      if (s.auto) {
+        /* 下限が上限を超えたら、もう一方も同じ値までそろえる */
+        const range = { min: s.min, max: s.max };
+        const low = field('下限', s.min, (v) => { range.min = v; range.max = Math.max(v, range.max); high.value = range.max; d.ranges[item.id] = { ...range }; });
+        const high = field('上限', s.max, (v) => { range.max = v; range.min = Math.min(v, range.min); low.value = range.min; d.ranges[item.id] = { ...range }; });
+      } else field('', s.value, (v) => { d.numbers[item.id] = v; if (item.fluid) d.mode[item.id] = 'fixed'; });
+      side.append(fix);
+    }
     row.append(el('div', {}, el('p', {}, el('b', { text: item.label })), item.use && el('p', { class: 'sub', style: 'margin:0', text: item.use }), state), side);
+    build();
     paint();
     return row;
   }
@@ -102,12 +131,13 @@ function start(numbers, rules) {
       if (v.kind !== 'tablet-ui' || !plain(v.decisions?.numbers) || !plain(v.decisions?.rules) || !Array.isArray(v.results)) throw new Error('形式が違う');
       if (!await confirmDialog({ title: '読み込んで置き換えますか', body: 'この端末にある採否と計測の記録を、ファイルの内容に置き換えます。', ok: '置き換える', danger: true })) return;
       save('decisions', v.decisions); save('results', v.results);
-      d = decisions(); applyNumbers(d.numbers, numbers); drawAll(); toast('読み込みました');
+      d = decisions(); applyNumbers(d, numbers); drawAll(); toast('読み込みました');
     } catch { toast('読み込めませんでした。このページで保存したJSONを選んでください'); }
   });
   $('export').append(
     button('基準書をコピー', async () => { try { await navigator.clipboard.writeText(markdown()); toast('基準書をコピーしました'); } catch { toast('コピーできませんでした。「基準書を保存」を使ってください'); } }, 'primary'),
     button('基準書を保存', () => download('tablet-ui-guidelines.md', 'text/markdown', markdown())),
+    button('CSSをコピー', async () => { try { await navigator.clipboard.writeText(`:root {\n${cssSizes(d, numbers).map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}\n`); toast('大きさのCSSをコピーしました'); } catch { toast('コピーできませんでした。「基準書を保存」にも同じCSSが入っています'); } }),
     button('記録を保存（JSON）', () => download('tablet-ui-record.json', 'application/json', JSON.stringify({ kind: 'tablet-ui', version: rules.version, decisions: d, results: results() }, null, 1))),
     button('記録を読み込む', () => file.click()), file);
 

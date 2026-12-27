@@ -1,7 +1,9 @@
 import { seconds, summarize } from './meter.js';
+import { cssSizes, setting } from './store.js';
 
 const NAMES = { adopt: '採用', cond: '条件つき', drop: '見送り' };
 const TESTS = { size: '大きさと間隔', choice: '選び方', number: '数の入れ方', workflow: '実用例' };
+const words = (i, s) => (s.auto ? `${s.min}〜${s.max}${i.unit}（自動）` : `${s.value}${i.unit}`);
 const cell = (v) => String(v).replace(/\|/g, '｜').replace(/\s*\n\s*/g, ' ');
 const table = (heads, rows) => [`| ${heads.join(' | ')} |`, `|${heads.map(() => '---').join('|')}|`, ...rows.map((r) => `| ${r.map(cell).join(' | ')} |`)].join('\n');
 
@@ -13,9 +15,9 @@ export function toMarkdown({ d, numbers, rules, results }) {
   const open = all.filter((r) => !d.rules[r.id]?.decision).length;
   const out = ['# タブレットUI 規約・基準', `- 版：${rules.version}\n- 書き出した日：${date}\n- 元の案：${rules.source}\n- 規定：${all.length}件（未定 ${open}件）`, '## 数値の基準'];
   for (const g of numbers.groups) {
-    out.push(`### ${g.title}`, table(['項目', '値', '状態', '元の案', 'CSS変数'], g.items.map((i) => [i.label, `${d.numbers[i.id] ?? i.initial}${i.unit}`, d.fixed[i.id] ? '決定' : '検討中', `${i.initial}${i.unit}`, i.cssVar || 'なし'])));
+    out.push(`### ${g.title}`, table(['項目', '値', '状態', '最初の案', 'CSS変数'], g.items.map((i) => [i.label, words(i, setting(i, d)), d.fixed[i.id] ? '決定' : '検討中', words(i, { auto: Boolean(i.fluid), value: i.initial, ...i.fluid }), i.cssVar || 'なし'])));
   }
-  out.push('## 規定');
+  out.push('### 大きさのCSS', `\`\`\`css\n:root {\n${cssSizes(d, numbers).map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}\n\`\`\``, '## 規定');
   for (const g of rules.groups) {
     out.push(`### ${g.title}`, table(['ID', '強さ', '規定', '採否', '条件や理由'], g.rules.map((r) => { const m = d.rules[r.id] ?? {}; return [r.id, r.level, r.text, NAMES[m.decision] ?? '未定', m.decision === 'cond' || m.decision === 'drop' ? m.memo || '（未記入）' : '']; })));
   }

@@ -1,6 +1,6 @@
 import { bindConditional, createChoiceGroup, el, renderReview, toast } from '../lib/tablet-ui.js';
 import { ready, showLoadError } from './site.js';
-import { json } from './store.js';
+import { cssSizes, decisions, json } from './store.js';
 
 const $ = (id) => document.getElementById(id);
 const frame = $('frame');
@@ -8,7 +8,7 @@ const stage = $('stage');
 const FRAME_EDGE = 30; /* 枠線と内側の余白 */
 const button = (text, onclick, kind, cls = '') => el('button', { class: `tui-btn ${cls}`, type: 'button', 'data-kind': kind, text, onclick });
 
-function start(s) {
+function start(s, defs) {
   /* 並べ方を変えても同じ内容を使うため、入力はここに1つだけ持つ */
   const records = Object.fromEntries(s.targets.map((t) => [t.id, { result: null, findings: [], memo: '' }]));
   const state = { current: s.targets[0].id, view: 'list', step: 0, layout: 'list-detail', pos: 'right' };
@@ -126,17 +126,41 @@ function start(s) {
   const pos = createChoiceGroup(controls, { legend: '主なボタンの位置', look: 'segment', value: 'right', options: [{ value: 'right', label: '右下' }, { value: 'left', label: '左下' }, { value: 'wide', label: '下いっぱい' }] });
   kind.el.addEventListener('tui:change', () => { state.layout = kind.value; draw(); });
   pos.el.addEventListener('tui:change', () => { state.pos = pos.value; draw(); });
-  const size = () => { stage.style.width = width.value === 'full' ? '' : `${Number(width.value) + FRAME_EDGE}px`; };
-  width.el.addEventListener('tui:change', size);
-  const fit = () => {
-    const room = controls.clientWidth - FRAME_EDGE;
-    width.setOptions([...[360, 600, 768, 1024].map((w) => ({ value: String(w), label: String(w), disabled: w > room })), { value: 'full', label: 'いっぱい' }]);
-    if (!width.value || (width.value !== 'full' && Number(width.value) > room)) width.value = 'full';
-    size();
+  const sizing = createChoiceGroup(controls, { legend: '部品の大きさ', look: 'segment', value: 'auto', options: [{ value: 'auto', label: '幅に合わせる' }, { value: 'fixed', label: '固定して比べる' }] });
+  const slider = el('input', { class: 'tui-range', id: 'frame-width', type: 'range', min: 320, step: 1 });
+  controls.append(el('div', {}, el('label', { class: 'tui-label', for: 'frame-width', text: '幅を少しずつ変える' }), slider));
+
+  /* 「固定して比べる」は、この枠の中だけ式を1つの値に置き換える。基準の記録は変えない */
+  sizing.el.addEventListener('tui:change', () => {
+    cssSizes(decisions(), defs, { fixed: true }).forEach(([k, v]) => { if (sizing.value === 'fixed') frame.style.setProperty(k, v); else frame.style.removeProperty(k); });
+    readSizes();
+  });
+
+  let wanted = null; /* null は「いっぱい」 */
+  const room = () => controls.clientWidth - FRAME_EDGE;
+  const size = () => {
+    const now = wanted === null ? room() : Math.min(wanted, room());
+    stage.style.width = wanted === null ? '' : `${now + FRAME_EDGE}px`;
+    slider.max = room();
+    slider.value = now;
+    slider.setAttribute('aria-valuetext', `${now}ピクセル`);
+    width.setOptions([...[360, 600, 768, 1024].map((w) => ({ value: String(w), label: String(w), disabled: w > room() })), { value: 'full', label: 'いっぱい' }]);
+    width.value = wanted === null ? 'full' : String(wanted);
   };
+  width.el.addEventListener('tui:change', () => { const keep = width.value; wanted = keep === 'full' ? null : Number(keep); size(); width.focus(); });
+  slider.addEventListener('input', () => { wanted = Number(slider.value); size(); });
+
+  const auto = defs.groups.flatMap((g) => g.items).filter((i) => i.fluid);
+  function readSizes() {
+    const style = getComputedStyle(frame.firstElementChild);
+    $('sizes').replaceChildren(...auto.map((i) => {
+      const v = parseFloat(style.getPropertyValue(i.cssVar));
+      return el('div', {}, el('dt', { text: i.label }), el('dd', { text: `${(Math.round(v * 10) / 10).toFixed(1)}px` }));
+    }));
+  }
   let last = 0;
-  new ResizeObserver(() => { if (controls.clientWidth !== last) { last = controls.clientWidth; fit(); } }).observe(controls);
-  new ResizeObserver(() => { $('fit').textContent = `いまの枠の内側は ${Math.round(frame.clientWidth)}px です。画面より広い幅は選べません。`; }).observe(frame);
+  new ResizeObserver(() => { if (controls.clientWidth !== last) { last = controls.clientWidth; size(); } }).observe(controls);
+  new ResizeObserver(() => { $('fit').textContent = `いまの枠の内側は ${Math.round(frame.clientWidth)}px です。画面より広い幅は選べません。`; readSizes(); }).observe(frame);
   draw();
 }
-ready.then(() => json('data/scenario.json')).then(start).catch(showLoadError);
+Promise.all([json('data/scenario.json'), ready]).then(([s, defs]) => start(s, defs)).catch(showLoadError);

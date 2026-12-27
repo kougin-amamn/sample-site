@@ -30,9 +30,14 @@
     </header>
     <main class="wrap">
       <h1>レイアウトの見本</h1>
-      <p class="lead">設備点検の同じ内容を、4つの並べ方で操作できます。途中で幅や並べ方を変えても、入力した内容は残ります。</p>
+      <p class="lead">設備点検の同じ内容を、4つの並べ方で操作できます。幅に合わせて、並び方と部品の大きさが変わります。途中で変えても、入力した内容は残ります。</p>
       <div class="controls" id="controls"></div>
-      <p class="sub" id="fit" role="status"></p>
+      <div class="panel" style="margin-block-end:20px">
+        <h2 style="font-size:1.125rem">いまの大きさ</h2>
+        <p class="sub" id="fit"></p>
+        <dl class="sizes" id="sizes"></dl>
+        <p class="sub" style="margin:12px 0 0">補助の操作の最小の大きさは、幅が変わっても変えません。下限と上限は<a href="rules.html">基準</a>で変えられます。</p>
+      </div>
       <div class="stage" id="stage"><div class="tui-frame" id="frame"></div></div>
     </main>
   </body>

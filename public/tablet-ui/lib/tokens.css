@@ -1,15 +1,37 @@
 /* 共通の値（デザイントークン）。大きさの値は「基準」ページで決めた数値が上書きする */
+
+/*
+  自動で変わる大きさ。--ui-range-* が「下限〜上限」の式で、枠の幅 600px で下限、1200px で上限になる。
+  .tui-frame の直下で計算し直し、その px を中の部品すべてに引き継ぐ。
+  こうしないと、幅の狭い入力欄の中にあるボタンだけ小さくなり、外のボタンとそろわない。
+*/
+@property --ui-target-primary { syntax: '<length>'; inherits: true; initial-value: 64px; }
+@property --ui-gap-group { syntax: '<length>'; inherits: true; initial-value: 16px; }
+@property --ui-padding { syntax: '<length>'; inherits: true; initial-value: 16px; }
+@property --ui-font-button { syntax: '<length>'; inherits: true; initial-value: 16px; }
+@property --ui-radius { syntax: '<length>'; inherits: true; initial-value: 12px; }
+:root {
+  --ui-range-target-primary: clamp(4rem, 3.5rem + 1.3333cqi, 4.5rem);
+  --ui-range-gap-group: clamp(1rem, 0.5rem + 1.3333cqi, 1.5rem);
+  --ui-range-padding: clamp(1rem, 0.5rem + 1.3333cqi, 1.5rem);
+  --ui-range-font-button: clamp(1rem, 0.875rem + 0.3333cqi, 1.125rem);
+  --ui-range-radius: clamp(0.75rem, 0.25rem + 1.3333cqi, 1.25rem);
+}
+:root, .tui-frame > * {
+  --ui-target-primary: var(--ui-range-target-primary);
+  --ui-gap-group: var(--ui-range-gap-group);
+  --ui-padding: var(--ui-range-padding);
+  --ui-font-button: var(--ui-range-font-button);
+  --ui-radius: var(--ui-range-radius);
+}
+
+/* 固定の大きさと色。押せる最小の大きさは、指の大きさが変わらないので固定する */
 :root {
   --ui-target-min: 48px;
   --ui-target-normal: 56px;
-  --ui-target-primary: 64px;
   --ui-tile-min-height: 80px;
   --ui-gap-control: 8px;
-  --ui-gap-group: 16px;
-  --ui-padding: 20px;
   --ui-font-body: 1rem;
-  --ui-font-button: 1.0625rem;
-  --ui-radius: 12px;
 
   --ui-bg: #e4e9e7;
   --ui-surface: #fbfcfb;
