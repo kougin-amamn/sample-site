@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#202721">
+<meta name="description" content="魚・果物・野菜などの旬を月別に探せる食材カレンダー。">
+<title>旬ごよみ｜魚・果物・野菜などの旬</title>
+<link rel="stylesheet" href="./css/style.css">
+<script src="./js/app.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="back-link" href="../">← サンプル一覧</a></div>
+  <div class="wrap masthead"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">旬</span>旬ごよみ</a><a class="about-link" href="#sources">旬の目安について</a></div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap hero-inner">
+      <img class="hero-image" id="hero-image" src="./months/12.webp" alt="" fetchpriority="high" decoding="async">
+      <div class="hero-copy">
+        <p class="eyebrow">魚・果物・野菜などの季節カレンダー</p>
+        <h1 id="title">旬ごよみ</h1>
+        <p id="hero-month">食材の旬を月ごとに</p>
+        <a class="hero-action" id="hero-current" href="#calendar">今月の食材を見る</a>
+        <p class="hero-foods" id="hero-foods"></p>
+        <a class="hero-download" id="hero-download" href="./months/12.webp" download="shun-goyomi-12.webp">画像を保存</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap calendar" id="calendar" aria-labelledby="month-title">
+    <nav class="month-panel" aria-label="月を選ぶ"><div id="months" class="months"></div></nav>
+    <div class="section-heading">
+      <div><p class="season" id="season"></p><h2 id="month-title">今月の旬</h2></div>
+      <button class="jump" id="today" type="button">今月に戻る</button>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="食材の種類"></div>
+    <p id="status" class="results" role="status" aria-live="polite"></p>
+    <div id="cards" class="cards"></div>
+    <noscript>月別の一覧を表示するには、JavaScriptを有効にしてください。</noscript>
+    <footer id="sources">
+      <h2>旬の目安について</h2>
+      <p>国内の食材を中心に、公的資料の季節区分や入荷時期を月別の目安にしました。産地・品種・漁場・年によって時期は前後します。</p>
+      <p>刺身で食べる場合は、「刺身用」「生食用」などの表示があるものを選んでください。月別の写真は、旬の食材をイメージした生成画像です。</p>
+      <ul class="sources">
+        <li><a href="https://www.shijou.metro.tokyo.lg.jp/about/shoku/suisan">東京都中央卸売市場 · 水産</a></li>
+        <li><a href="https://www.shijou.metro.tokyo.lg.jp/about/shoku/seika">東京都中央卸売市場 · 青果</a></li>
+        <li><a href="https://www.maff.go.jp/kinki/syouhi/seikatu/tenji/attach/pdf/index-48.pdf#page=8">近畿農政局 · くだものの旬（PDF）</a></li>
+        <li><a href="https://www.maff.go.jp/j/shokusan/gaisyoku/pamphlet/pdf/washoku_japanese.pdf#page=11">農林水産省 · 山菜と海藻類（PDF）</a></li>
+      </ul>
+    </footer>
+  </section>
+</main>
+</body>
+</html>

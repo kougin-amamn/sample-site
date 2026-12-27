@@ -1,0 +1,84 @@
+{
+  "ingredients": {
+    "fish": [
+      {"name":"寒ぶり","from":12,"to":2,"description":"照り焼きやぶり大根に。刺身用はわさび醤油で。"},
+      {"name":"タラ","from":12,"to":2,"description":"白菜やねぎと合わせて、だしをきかせた鍋に。"},
+      {"name":"ヒラメ","from":12,"to":2,"description":"バター焼きに。刺身用は薄造りにも。"},
+      {"name":"初がつお","from":3,"to":5,"description":"たたきにして、しょうがや薬味と。"},
+      {"name":"サヨリ","from":3,"to":5,"description":"淡い味わいの白身を天ぷらに。"},
+      {"name":"サワラ（春）","from":3,"to":5,"description":"塩焼きや、みそに漬けた西京焼きに。"},
+      {"name":"メバル","from":3,"to":5,"description":"しょうゆとみりんでふっくら煮付けに。"},
+      {"name":"イサキ","from":6,"to":8,"description":"白身の甘みを、塩焼きや酒蒸しで。"},
+      {"name":"スズキ","from":6,"to":8,"description":"皮を香ばしく焼いて、レモンを添える。"},
+      {"name":"ウナギ","from":6,"to":8,"description":"夏の土用でおなじみの蒲焼きに。天然物の旬は地域によって異なる。"},
+      {"name":"キハダマグロ","from":6,"to":8,"description":"赤身を角切りにして、甘辛く煮る。"},
+      {"name":"戻りがつお","from":9,"to":11,"description":"たたきにして、ねぎやにんにくと。"},
+      {"name":"サンマ","from":9,"to":11,"description":"塩焼きにして、大根おろしを添える。"},
+      {"name":"秋サケ","from":9,"to":11,"description":"きのこと一緒にホイル焼きやちゃんちゃん焼きに。"},
+      {"name":"マサバ","from":9,"to":11,"description":"みそ煮や塩焼きに。"},
+      {"name":"カンパチ","from":9,"to":11,"description":"塩焼きやあら煮に。"}
+    ],
+    "fruit": [
+      {"name":"みかん","from":11,"to":1,"description":"手でむけて、食後のひと口にも。"},
+      {"name":"りんご","from":11,"to":12,"description":"食感を楽しむなら、くし切りに。"},
+      {"name":"いちご","from":1,"to":4,"description":"香りを味わうなら、まずはそのままで。"},
+      {"name":"いよかん","from":1,"to":3,"description":"袋をむくと、甘酸っぱい果肉と香りが広がる。"},
+      {"name":"キウイ","from":2,"to":4,"description":"半分に切って、スプーンで。"},
+      {"name":"清見","from":3,"to":4,"description":"果汁たっぷり。くし切りにすると食べやすい。"},
+      {"name":"びわ","from":5,"to":5,"description":"薄い皮をむいて、やさしい甘さを。"},
+      {"name":"さくらんぼ","from":5,"to":6,"description":"軽く冷やして、食感と香りを楽しむ。"},
+      {"name":"すいか","from":6,"to":7,"description":"冷やして、みずみずしさを味わう。"},
+      {"name":"桃","from":7,"to":8,"description":"熟して香りが立ったら、食べごろ。"},
+      {"name":"梨","from":8,"to":9,"description":"歯ざわりとみずみずしさが持ち味。"},
+      {"name":"ぶどう","from":8,"to":10,"description":"品種ごとに香りや食感が異なる。"},
+      {"name":"柿","from":10,"to":11,"description":"かためなら薄切りに。やわらかく熟したらスプーンで。"}
+    ],
+    "veg": [
+      {"name":"白菜","from":12,"to":2,"description":"葉は鍋に、芯は細切りにして炒め物へ。"},
+      {"name":"ほうれん草","from":12,"to":2,"description":"おひたしや、さっと炒める一品に。"},
+      {"name":"れんこん","from":12,"to":2,"description":"薄切りはきんぴら、厚切りは焼きものに。"},
+      {"name":"大根","from":9,"to":2,"description":"おでんや煮物、大根おろしに。"},
+      {"name":"たけのこ","from":3,"to":5,"description":"炊き込みご飯や、だしをきかせた煮物に。"},
+      {"name":"新たまねぎ","from":3,"to":5,"description":"薄切りのサラダや、丸ごとのスープに。"},
+      {"name":"アスパラガス","from":3,"to":5,"description":"焼くと香ばしく、ゆでるとみずみずしい。"},
+      {"name":"トマト","from":6,"to":8,"description":"冷やして塩をひと振り。"},
+      {"name":"枝豆","from":6,"to":8,"description":"塩ゆでで、豆の香りを楽しむ。"},
+      {"name":"とうもろこし","from":6,"to":8,"description":"蒸して甘みを、焼いて香ばしさを。"},
+      {"name":"なす","from":9,"to":11,"description":"焼きなすや、だしを含ませた煮びたしに。"},
+      {"name":"さつまいも","from":9,"to":11,"description":"蒸し芋や、じっくり焼き上げる焼き芋に。"},
+      {"name":"ねぎ","from":9,"to":11,"description":"焼いて甘みを出し、汁物や鍋にも。"}
+    ],
+    "seafood": [
+      {"name":"ヤリイカ","from":12,"to":2,"description":"煮付けなら火を通しすぎず、歯ごたえを残す。"},
+      {"name":"牡蠣","from":12,"to":2,"description":"鍋やフライに。加熱用は中心までしっかり加熱する。"},
+      {"name":"アサリ","from":3,"to":5,"description":"酒蒸しやみそ汁で、貝のだしを味わう。"},
+      {"name":"サクラエビ（春漁）","from":3,"to":5,"description":"かき揚げや炊き込みご飯に。漁期は年によって変わる。"},
+      {"name":"アワビ","from":6,"to":8,"description":"蒸し物やバター焼きで、磯の香りを楽しむ。"},
+      {"name":"ワタリガニ","from":6,"to":8,"description":"みそ汁やパスタのソースにするとだしが出る。"},
+      {"name":"ホタテ","from":9,"to":11,"description":"貝柱は、バター焼きや炊き込みご飯に。"},
+      {"name":"芝エビ","from":9,"to":11,"description":"かき揚げや、からっと揚げる唐揚げに。"}
+    ],
+    "mountain": [
+      {"name":"ふきのとう","from":1,"to":3,"description":"ほろ苦さを天ぷらや、ふき味噌で。"},
+      {"name":"タラの芽","from":3,"to":5,"description":"香りを残して、軽い衣の天ぷらに。"},
+      {"name":"わらび","from":3,"to":5,"description":"あく抜きしたものを、おひたしや煮物に。"},
+      {"name":"ふき","from":3,"to":5,"description":"だしを含ませた煮物や、甘辛いきゃらぶきに。"},
+      {"name":"生しいたけ","from":9,"to":11,"description":"焼き物や炊き込みご飯に。"},
+      {"name":"松茸","from":9,"to":11,"description":"香りを楽しむ土瓶蒸しや、松茸ご飯に。"}
+    ]
+  },
+  "monthlyFeatures": [
+    "タラ・いちご・ほうれん草",
+    "寒ぶり・いよかん・れんこん",
+    "初がつお・いちご・新たまねぎ",
+    "サワラ・いちご・たけのこ",
+    "メバル・びわ・アスパラガス",
+    "イサキ・さくらんぼ・トマト",
+    "ウナギ・すいか・枝豆",
+    "スズキ・桃・とうもろこし",
+    "サンマ・梨・なす",
+    "戻りがつお・柿・さつまいも",
+    "秋サケ・りんご・ねぎ",
+    "寒ぶり・みかん・白菜"
+  ]
+}

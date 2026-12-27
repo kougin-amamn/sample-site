@@ -295,5 +295,22 @@
       "pseudo-3d/thumbs/anaglyph.jpg",
       "pseudo-3d/thumbs/grid.jpg"
     ]
+  },
+  {
+    "slug": "shun-goyomi",
+    "title": "旬ごよみ",
+    "desc": "魚・果物・野菜・貝・山菜などの旬を、月ごとに探せる食材カレンダーです。種類で絞り込めて、食べ方のひとことと月替わりの画像つきです。",
+    "tags": [
+      "食材",
+      "季節",
+      "JSON",
+      "12 か月"
+    ],
+    "thumbs": [
+      "shun-goyomi/thumbs/spring.jpg",
+      "shun-goyomi/thumbs/summer.jpg",
+      "shun-goyomi/thumbs/autumn.jpg",
+      "shun-goyomi/thumbs/winter.jpg"
+    ]
   }
 ]
