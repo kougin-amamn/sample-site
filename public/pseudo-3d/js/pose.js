@@ -93,7 +93,7 @@ export class HeadEstimator {
    顔全体の大きさは虹彩よりずっと大きく写るのでブレが小さい。ただし実寸は人によって違う。
    そこで虹彩（実寸がほぼ同じ）で「この人の顔の大きさ」を少しずつ学び、距離は顔全体から出す。 */
 export class FaceGeometry {
-  constructor(cfg) { this.cfg = cfg; this.n = 0; this.faceCm = 0; }
+  constructor(cfg) { this.cfg = cfg; this.n = 0; this.faceCm = 0; this.fixed = 0; } // fixed: 距離合わせで決めた顔の実寸（眼鏡用）
   resetPerson() { this.n = 0; }
   read(L, W, H, focal) {
     if (!L || L.length < 478) return null;
@@ -109,7 +109,8 @@ export class FaceGeometry {
     if (this.n === 0) { this.faceCm = now; this.n = 1; }
     else if (whole) { this.n = Math.min(this.n + 1, this.cfg.learnFrames); this.faceCm += (now - this.faceCm) / this.n; }
     // 顔がはみ出すほど近いときは、虹彩が大きく写って精度が上がるので虹彩で測る
-    const z = whole ? focal * this.faceCm / face : focal * this.cfg.irisCm / iris;
+    const own = this.fixed || this.faceCm;
+    const z = whole ? focal * own / face : focal * this.cfg.irisCm * (own / this.faceCm) / iris;
     const at = i => { const q = p(i); return [-(q[0] - W / 2) * z / focal, -(q[1] - H / 2) * z / focal, z]; };
     const R = at(468), Lf = at(473);
     // 本人の右目は画面に向かって右（+x）

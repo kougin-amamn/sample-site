@@ -40,7 +40,7 @@ function curvedBeam(w, h, d, rise) {
 
 export function buildScene(kind, Ws, Hs, S) {
   seed = 20261227;
-  const K = Math.min(Ws, Hs) / 7, D = S.depth * K, root = new THREE.Group(), junk = [], moving = [];
+  const K = Math.min(Ws, Hs) / 7, D = S.depth * K, root = new THREE.Group(), win = new THREE.Group(), junk = [], moving = [];
   const keep = o => (junk.push(o), o);
   const std = o => keep(new THREE.MeshStandardMaterial(o));
   const mesh = (geo, mat, name) => { const m = new THREE.Mesh(keep(geo), mat); m.name = name; m.castShadow = m.receiveShadow = true; root.add(m); return m; };
@@ -53,8 +53,9 @@ export function buildScene(kind, Ws, Hs, S) {
   /* 窓枠：縁に厚みを見せて「画面は窓」という手がかりにする */
   const fd = 1.5 * K, ft = .16 * K, fm = std({ color: S.frame, roughness: .72 });
   for (const [w, h, x, y] of [[ft, Hs, -Ws / 2 + ft / 2, 0], [ft, Hs, Ws / 2 - ft / 2, 0], [Ws, ft, 0, Hs / 2 - ft / 2], [Ws, ft, 0, -Hs / 2 + ft / 2]]) {
-    const m = mesh(new THREE.BoxGeometry(w, h, fd), fm, '窓枠'); m.position.set(x, y, -fd / 2); m.castShadow = false;
+    const m = mesh(new THREE.BoxGeometry(w, h, fd), fm, '窓枠'); m.position.set(x, y, -fd / 2); m.castShadow = m.receiveShadow = false; win.add(m);
   }
+  let aim = null; root.add(win); const back = kind === 'grid' ? 0 : D * .25; // 離れたときに見える、窓より手前の地面
   if (kind === 'grid') buildGrid(); else buildTorii();
 
   /* ---------- 千本鳥居 ---------- */
@@ -64,6 +65,7 @@ export function buildScene(kind, Ws, Hs, S) {
     const zs = Array.from({ length: G.count }, (_, i) => (G.first + (G.last - G.first) * i / (G.count - 1)) * K);
     const paint = keep(grainTex(170, .2));
     const red = std({ color: G.red, roughness: .5, map: paint, bumpMap: paint, bumpScale: .6 }), beam = std({ color: G.red, roughness: .5 }), black = std({ color: G.black, roughness: .55 });
+    aim = { x: 0, y: floor + gh * .4, at: -G.first * K * 1.6, keep: .55 };
     const px = gw / 2 - pr, both = f => zs.flatMap(z => [-1, 1].map(s => o => f(o, s, z)));
     const lean = .02;
     inst(new THREE.CylinderGeometry(pr * .9, pr, gh * .9, 28), red, both((o, s, z) => { o.position.set(s * px, floor + gh * .45, z); o.rotation.z = s * lean; }), '柱');
@@ -85,17 +87,17 @@ export function buildScene(kind, Ws, Hs, S) {
       }
       speckle(g, w, h, 34);
     }));
-    pathTex.repeat.set(2, D / (gw * .8) * 1.4);
-    const path = mesh(new THREE.BoxGeometry(gw * .8, .12 * K, D), std({ map: pathTex, bumpMap: pathTex, bumpScale: 2.2, roughness: .86 }), '石畳');
-    path.position.set(0, floor + .06 * K, -D / 2);
+    pathTex.repeat.set(2, (D + back) / (gw * .8) * 1.4);
+    const path = mesh(new THREE.BoxGeometry(gw * .8, .12 * K, D + back), std({ map: pathTex, bumpMap: pathTex, bumpScale: 2.2, roughness: .86 }), '石畳');
+    path.position.set(0, floor + .06 * K, (back - D) / 2);
     const mossTex = keep(canvasTex(256, 256, (g, w, h) => {
       g.fillStyle = P.moss; g.fillRect(0, 0, w, h);
       for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(${40 + rnd() * 70},${60 + rnd() * 70},${20 + rnd() * 30},.35)`; g.beginPath(); g.arc(rnd() * w, rnd() * h, 1 + rnd() * 5, 0, 7); g.fill(); }
       speckle(g, w, h, 30);
     }));
     mossTex.repeat.set(10, 10);
-    const wide = Ws + D * 1.6, moss = mesh(new THREE.PlaneGeometry(wide * 1.6, D * 1.35 - fd), std({ map: mossTex, bumpMap: mossTex, bumpScale: 3, roughness: 1 }), '苔');
-    moss.rotation.x = -Math.PI / 2; moss.position.set(0, floor, -(D * 1.35 + fd) / 2); // 窓枠の底板と同じ高さなので、重ねると面がちらつく。枠の奥から始める
+    const wide = Ws + D * 1.6, moss = mesh(new THREE.PlaneGeometry(wide * 1.6, D * 1.35 + back), std({ map: mossTex, bumpMap: mossTex, bumpScale: 3, roughness: 1 }), '苔');
+    moss.rotation.x = -Math.PI / 2; moss.position.set(0, floor - .04 * K, (back - D * 1.35) / 2); // 窓枠の底板と同じ高さにすると面がちらつくので、わずかに下げる
 
     /* 杉木立 */
     const tall = Hs * 3.2 + D * .5, bark = keep(grainTex(420, .4)); bark.repeat.set(3, 2);
@@ -106,15 +108,15 @@ export function buildScene(kind, Ws, Hs, S) {
       }), '杉');
 
     /* 吊り灯籠 */
-    const Ln = S.lanterns, lr = Ln.radius * K * Math.min(1.5, gw / (6 * K)), lz = zs.filter((_, i) => i % Ln.every === 1);
+    const Ln = S.lanterns, lr = Ln.radius * K * Math.min(1.5, gw / (6 * K)) * .8, lx = gw * .27, lz = zs.filter((_, i) => i % Ln.every === 1);
     const pts = [[.0, -1], [.62, -1], [.86, -.72], [1, -.25], [1, .25], [.86, .72], [.62, 1], [0, 1]].map(([x, y]) => new THREE.Vector2(x * lr, y * lr * 1.25));
     const paper = keep(canvasTex(64, 256, (g, w, h) => {
       const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(0, '#a5602a'); v.addColorStop(.5, '#fff3d0'); v.addColorStop(1, '#b56a2c'); g.fillStyle = v; g.fillRect(0, 0, w, h);
       g.fillStyle = 'rgba(90,40,10,.35)'; for (let y = 0; y < h; y += 16) g.fillRect(0, y, w, 2);
     }));
     const ly = floor + gh * .74 - gh * .021 - lr * 1.9;
-    inst(new THREE.LatheGeometry(pts, 28), std({ color: '#3a1d0c', emissive: Ln.color, emissiveMap: paper, emissiveIntensity: 1.7, roughness: .8 }), lz.map(z => o => o.position.set(0, ly, z)), '灯籠', false);
-    inst(new THREE.CylinderGeometry(lr * .66, lr * .66, lr * .2, 24), black, lz.flatMap(z => [-1, 1].map(s => o => o.position.set(0, ly + s * lr * 1.3, z))), '灯籠の輪', false);
+    inst(new THREE.LatheGeometry(pts, 28), std({ color: '#3a1d0c', emissive: Ln.color, emissiveMap: paper, emissiveIntensity: 1.7, roughness: .8 }), lz.flatMap(z => [-1, 1].map(q => o => o.position.set(q * lx, ly, z))), '灯籠', false);
+    inst(new THREE.CylinderGeometry(lr * .66, lr * .66, lr * .2, 24), black, lz.flatMap(z => [-1, 1].flatMap(q => [-1, 1].map(s => o => o.position.set(q * lx, ly + s * lr * 1.3, z)))), '灯籠の輪', false);
     lz.slice(0, 3).forEach(z => { const p = new THREE.PointLight(Ln.color, 26 * K * K, 16 * K, 2); p.position.set(0, ly - lr * 1.6, z + .6 * K); root.add(p); });
 
     /* 奥の明かり */
@@ -131,7 +133,7 @@ export function buildScene(kind, Ws, Hs, S) {
     const lg = new THREE.ShapeGeometry(sh); lg.scale(Lf.size * K, Lf.size * K, 1);
     { const p = lg.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, (p.getX(i) ** 2 + p.getY(i) ** 2) * .5 / K); lg.computeVertexNormals(); }
     const lm = new THREE.InstancedMesh(keep(lg), std({ side: THREE.DoubleSide, roughness: .6, emissive: '#5a2408', emissiveIntensity: .55 }), Lf.count); keep(lm);
-    lm.frustumCulled = false; lm.name = '葉'; root.add(lm);
+    lm.frustumCulled = false; lm.name = '葉'; win.add(lm); // 葉は窓のまわりに舞わせるので、窓と一緒に動かす
     const data = Array.from({ length: Lf.count }, (_, i) => { lm.setColorAt(i, new THREE.Color(Lf.colors[i % Lf.colors.length])); return { x: rnd() - .5, y: rnd(), z: i < 9 ? .8 + rnd() * (Lf.front - .8) : -rnd() * -Lf.back, p: rnd() * 6.28, v: .7 + rnd() * .6 }; });
     const o = new THREE.Object3D();
     moving.push(t => {
@@ -168,7 +170,7 @@ export function buildScene(kind, Ws, Hs, S) {
   root.add(sun, sun.target);
 
   return {
-    root, K, depth: grid ? 20 * K : D, far: grid ? 20 * K : D * 1.35,
+    root, win, aim, fogNear: S.fog.near * K, fogFar: S.fog.far * K, K, back, front: (grid ? 20 * K : D) * .62, depth: grid ? 20 * K : D, far: grid ? 20 * K : D * 1.35,
     background: new THREE.Color(grid ? '#d9d6cd' : S.sky),
     fog: grid ? null : new THREE.Fog(S.fog.color, S.fog.near * K, S.fog.far * K),
     update: t => moving.forEach(f => f(t)),

@@ -8,7 +8,7 @@ const [CFG, DEV, SCENE] = await Promise.all(['config', 'devices', 'scene'].map(n
 const T = CFG.track, KEY = 'pseudo3d.v1';
 
 /* ---------- 保存する設定 ---------- */
-let S = { mode: 'mono', eye: 'both', scene: 'torii', depth: 1, eyeGap: 1, gain: 1, focalK: 1, bias: [0, 0], cmPerPx: 0, lens: { ...CFG.lens }, meter: false, cam: false };
+let S = { mode: 'mono', eye: 'both', scene: 'torii', depth: 1, walk: CFG.walk.default, glasses: false, glassFace: 0, eyeGap: 1, gain: 1, focalK: 1, bias: [0, 0], cmPerPx: 0, lens: { ...CFG.lens }, meter: false, cam: false };
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) S = { ...S, ...o, lens: { ...S.lens, ...o.lens } }; } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 let test = '0';
@@ -40,11 +40,14 @@ function camOffset() {
   return [0, Hs / 2 + (osName ? 0.2 : 1)];
 }
 const tracker = new Tracker(CFG, video, est, (g, t) => {
-  if (collect) { collect.push(g.z); }
+  if (collect) collect.push(g.z);
+  if (!refZ && (refBuf.push(g.z), refBuf.length >= 20)) refZ = refBuf.sort((a, b) => a - b)[10];
   const off = camOffset(), z = Math.min(Math.max(g.z, T.minZ), T.maxZ), k = z / g.z;
   est.measure([g.head[0] * k + off[0] - S.bias[0] * z, g.head[1] * k + off[1] - S.bias[1] * z, z], g.half, t);
 });
 tracker.focalK = S.focalK;
+const applyGlasses = () => { tracker.geo.fixed = S.glasses ? S.glassFace : 0; }; applyGlasses();
+let refZ = 0, refBuf = [];                          // 近づいた・離れたの基準にする距離
 
 let toastT; const toast = (s, ms = 3500) => { const t = $('toast'); t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, ms); };
 
@@ -74,8 +77,8 @@ function sync() {
   document.querySelectorAll('[data-num]').forEach(i => { i.value = S[i.dataset.num]; i.nextElementSibling.textContent = '×' + S[i.dataset.num].toFixed(2); });
   document.querySelectorAll('[data-lens]').forEach(i => { const k = i.dataset.lens; i.value = S.lens[k]; i.nextElementSibling.textContent = S.lens[k].toFixed(k === 'pitchMm' ? 4 : 2) + (k === 'slantDeg' ? '°' : 'mm'); });
   $('modeNote').textContent = NOTE[S.mode]; $('eyeSet').hidden = S.mode !== 'mono'; $('gapRow').hidden = S.mode === 'mono'; $('lensSet').hidden = S.mode !== 'lens';
-  $('showMeter').checked = S.meter; $('showCam').checked = S.cam; $('meter').hidden = !(S.meter && running !== 'idle'); video.hidden = !(S.cam && tracker.on);
-  $('calNote').textContent = `画面 ${Ws.toFixed(1)} × ${Hs.toFixed(1)} cm（${S.cmPerPx ? '合わせ済み' : '推定'}）・距離 ${S.focalK !== 1 ? '補正済み' : '未補正'}`;
+  $('showMeter').checked = S.meter; $('showCam').checked = S.cam; $('glasses').checked = S.glasses; $('meter').hidden = !(S.meter && running !== 'idle'); video.hidden = !(S.cam && tracker.on);
+  $('calNote').textContent = `画面 ${Ws.toFixed(1)} × ${Hs.toFixed(1)} cm（${S.cmPerPx ? '合わせ済み' : '推定'}）・距離 ${S.glasses ? (S.glassFace ? '眼鏡用に補正済み' : '眼鏡用は未補正（「距離」で合わせてください）') : S.focalK !== 1 ? '補正済み' : '未補正'}`;
   disp.mode = S.mode; disp.depthGain = S.depth; disp.eyeGap = S.eyeGap; disp.u.test.value = S.mode === 'lens' ? +test : 0; est.setGain(S.gain);
 }
 document.querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => {
@@ -89,13 +92,14 @@ document.querySelectorAll('[data-lens]').forEach(i => i.addEventListener('input'
 const panel = on => { $('panel').hidden = !on; $('open').hidden = on; $('open').setAttribute('aria-expanded', String(on)); if (on) { sync(); $('close').focus({ preventScroll: true }); } };
 $('open').onclick = () => panel(true); $('close').onclick = () => panel(false);
 $('showMeter').onchange = e => { S.meter = e.target.checked; save(); sync(); };
+$('glasses').onchange = e => { S.glasses = e.target.checked; save(); applyGlasses(); tracker.geo.resetPerson(); est.reset(); sync(); if (S.glasses && !S.glassFace) toast('眼鏡をかけたまま「距離」を合わせると、正しく測れます', 5000); };
 $('showCam').onchange = e => { S.cam = e.target.checked; save(); sync(); };
 if (!document.documentElement.requestFullscreen) $('full').hidden = true;
 $('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => toast('この画面では全画面にできませんでした'));
 
 /* ---------- 始める ---------- */
-function begin(kind) { running = kind; $('intro').hidden = true; $('open').hidden = false; est.reset(); sync(); }
-$('startTouch').onclick = () => { begin('touch'); toast('画面をなぞると、その方向へ頭を動かしたときの景色になります'); };
+function begin(kind) { running = kind; refZ = kind === 'camera' ? 0 : HOME[2]; refBuf = []; $('intro').hidden = true; $('open').hidden = false; est.reset(); sync(); }
+$('startTouch').onclick = () => { begin('touch'); toast('画面をなぞると頭の向き、マウスのホイールで距離が変わります'); };
 $('startCam').onclick = async () => {
   const b = $('startCam'); b.disabled = true; b.textContent = '準備しています';
   try {
@@ -115,8 +119,12 @@ $('startCam').onclick = async () => {
 };
 addEventListener('pointermove', e => {
   if (running === 'camera' || e.target !== view || (e.pointerType !== 'mouse' && !e.isPrimary)) return;
-  touch = [(e.clientX / innerWidth - .5) * 1.1 * HOME[2] * .8, -(e.clientY / innerHeight - .5) * HOME[2] * .6, HOME[2]];
+  touch = [(e.clientX / innerWidth - .5) * 1.1 * HOME[2] * .8, -(e.clientY / innerHeight - .5) * HOME[2] * .6, touch ? touch[2] : HOME[2]];
 });
+addEventListener('wheel', e => {
+  if (running !== 'touch' || e.target !== view) return;
+  touch = touch || HOME.slice(); touch[2] = Math.min(HOME[2] * 1.6, Math.max(HOME[2] * .35, touch[2] * Math.exp(e.deltaY * .001)));
+}, { passive: true });
 
 /* ---------- 合わせる ---------- */
 const cardSide = () => Ws < 10 ? CFG.calibrate.cardShortMm : CFG.calibrate.cardMm;       // スマホの幅には長い辺が入らない
@@ -130,7 +138,7 @@ $('sizeNo').onclick = () => $('dlgSize').close();
 $('sizeOk').onclick = () => { S.cmPerPx = cmPerPx = cardSide() / 10 / +$('cardW').value; save(); $('dlgSize').close(); layout(); sync(); };
 $('goFront').onclick = () => {
   if (running !== 'camera' || !est.ready) return toast('カメラで始めてから使ってください');
-  const h = est.at(performance.now() / 1000); S.bias = [S.bias[0] + h[0] / h[2], S.bias[1] + h[1] / h[2]]; save(); est.reset(); toast('いまの位置を正面にしました');
+  const h = est.at(performance.now() / 1000); S.bias = [S.bias[0] + h[0] / h[2], S.bias[1] + h[1] / h[2]]; save(); est.reset(); refZ = h[2]; toast('いまの位置を正面と、近づく動きの基準にしました');
 };
 let rows = [];
 const C = CFG.calibrate, NAMES = { 21: 'A4の短い辺', 29.7: 'A4の長い辺', 42: '短い辺2枚分' };
@@ -148,7 +156,7 @@ async function measureAt(d) {
   $('distMsg').textContent = `合っている目安は ±${C.tolerancePct}% です`; renderRows();
 }
 $('goDist').onclick = () => { if (running !== 'camera') return toast('カメラで始めてから使ってください'); $('distMsg').textContent = ''; renderRows(); $('dlgDist').showModal(); };
-$('distFit').onclick = () => { const k = rows.map(r => r.d / r.m).sort((a, b) => a - b)[rows.length >> 1]; S.focalK *= k; tracker.focalK = S.focalK; save(); rows = []; est.reset(); renderRows(); $('distMsg').textContent = '補正しました。もう一度測って確かめられます'; sync(); };
+$('distFit').onclick = () => { const k = rows.map(r => r.d / r.m).sort((a, b) => a - b)[rows.length >> 1]; if (S.glasses) { S.glassFace = (tracker.geo.fixed || tracker.geo.faceCm) * k; applyGlasses(); } else { S.focalK *= k; tracker.focalK = S.focalK; } refZ = 0; refBuf = []; save(); rows = []; est.reset(); renderRows(); $('distMsg').textContent = '補正しました。もう一度測って確かめられます'; sync(); };
 $('distOk').onclick = () => $('dlgDist').close();
 
 /* ---------- 計測値 ---------- */
@@ -156,22 +164,23 @@ const trail = [], drawMs = []; let meterAt = 0;
 function meter(now) {
   if (!S.meter || running === 'idle' || now - meterAt < 300) return; meterAt = now;
   const t = CFG.targets, st = tracker.stat, out = [], ln = (ok, k, v) => out.push([ok, k, v]);
-  ln(null, '距離', head[2].toFixed(1) + ' cm'); const deg = (a, b) => (Math.atan2(a, b) * 180 / Math.PI).toFixed(0) + '°';
+  ln(null, '距離', `${head[2].toFixed(1)} cm（${disp.fwd >= 0 ? '前へ' : '後ろへ'} ${Math.abs(disp.fwd).toFixed(0)} cm）`); const deg = (a, b) => (Math.atan2(a, b) * 180 / Math.PI).toFixed(0) + '°';
   ln(null, '角度', `横 ${deg(head[0], head[2])}・縦 ${deg(head[1], head[2])}`);
   ln(null, '視野角', `横 ${(2 * Math.atan(Ws / 2 / head[2]) * 180 / Math.PI).toFixed(0)}°`);
   if (running === 'camera') {
-    ln(rate(st.det) >= t.fps, '目の検出', `${rate(st.det).toFixed(0)} 回/秒（${mean(st.ms).toFixed(0)}ms・${tracker.delegate}）`);
+    const dr = rate(st.det); ln(dr >= t.fps ? true : dr >= t.fpsOk ? 'mid' : false, '検出の速さ', `${dr.toFixed(0)} 回/秒（${mean(st.ms).toFixed(0)}ms・${tracker.delegate}${tracker.pool.length > 1 ? '×2' : ''}）`);
+    const cr = rate(st.cam); ln(cr >= t.fpsOk, 'カメラ', `${cr.toFixed(0)} コマ/秒${tracker.luma < CFG.camera.darkLuma ? '（暗い）' : ''}`);
     ln(mean(st.lag) <= t.lagMs, '遅れ', `${mean(st.lag).toFixed(0)} ms${tracker.lagKnown ? '' : '（見込み）'}`);
     ln(est.useImu ? true : null, '傾き', est.useImu ? `${rate(st.imu).toFixed(0)} 回/秒` : '使っていない');
     const mx = mean(trail), sd = Math.sqrt(mean(trail.map(v => (v - mx) ** 2))) * 10; ln(sd <= t.jitterMm ? true : null, 'ゆれ', `${sd.toFixed(1)} mm（止まっているとき）`);
     ln(tracker.state !== 'none', '目', { ok: '見えている', near: '近い（虹彩で計測）', none: '見つからない', '': '準備中' }[tracker.state]);
   }
   ln(mean(drawMs) <= t.drawMs, '描画', `${mean(drawMs).toFixed(0)} ms`);
-  $('meter').replaceChildren(...out.map(([ok, k, v]) => { const d = document.createElement('div'); [ok === null ? '' : ok ? '○' : '×', k, v].forEach((s, i) => { const e = document.createElement('span'); e.textContent = s; if (!i && ok !== null) e.className = ok ? 'ok' : 'ng'; d.append(e); }); return d; }));
+  $('meter').replaceChildren(...out.map(([ok, k, v]) => { const d = document.createElement('div'); [ok === null ? '' : ok === 'mid' ? '△' : ok ? '○' : '×', k, v].forEach((s, i) => { const e = document.createElement('span'); e.textContent = s; if (!i && ok !== null) e.className = ok === 'mid' ? 'mid' : ok ? 'ok' : 'ng'; d.append(e); }); return d; }));
 }
 
 /* ---------- 毎フレーム ---------- */
-let prev = performance.now(), paused = false, slow = 0, tune = 0, idleT = 0;
+let prev = performance.now(), paused = false, slow = 0, tune = 0, idleT = 0, darkTold = false;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 function frame(now) {
   requestAnimationFrame(frame); if (paused || !disp.world) { prev = now; return; }
@@ -186,7 +195,8 @@ function frame(now) {
   if (to) { const k = 1 - Math.exp(-dt / (running === 'camera' ? T.returnSec : .09)); for (let i = 0; i < 3; i++) head[i] += (to[i] - head[i]) * k; }
   trail.push(head[0]); if (trail.length > 40) trail.shift();
   if (!calm) disp.update(dt);
-  disp.draw(head, half, S.eye, S.lens); meter(now);
+  if (running === 'camera' && !darkTold && tracker.luma < CFG.camera.darkLuma) { darkTold = true; toast('部屋が暗く、カメラが遅くなっています。明るくすると滑らかになります', 6000); }
+  disp.draw(head, half, S.eye, S.lens, refZ ? S.walk * (refZ - head[2]) : 0); meter(now);
   // 重い端末では、描く細かさを段階的に下げる
   if (raw < 200 && ++tune > 45) { tune = 0; const m = mean(drawMs); slow = m > 24 ? slow + 1 : 0; if (slow >= 2 && disp.scale > CFG.render.minScale) { slow = 0; disp.setScale(Math.max(CFG.render.minScale, disp.scale - .15)); } }
 }
@@ -199,6 +209,6 @@ window.__pseudo3d = {
   ready: true, est, tracker, disp, S, head, renderer: disp.r, scene: disp.scene, camera: disp.cams[0],
   pause() { paused = true; }, resume() { paused = false; },
   advance(s) { disp.update(s); }, sync,
-  shot(h, hf = [T.defaultIpdCm / 2, 0, 0]) { disp.draw(h, hf, S.eye, S.lens); },
+  shot(h, hf = [T.defaultIpdCm / 2, 0, 0], fwd = 0) { disp.draw(h, hf, S.eye, S.lens, fwd); },
   get screenCm() { return [Ws, Hs]; }
 };

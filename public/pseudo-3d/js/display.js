@@ -56,7 +56,7 @@ export class Display {
     this.mat = new THREE.ShaderMaterial({ uniforms: this.u, vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: FRAG.replace(', exposureFix', ''), depthTest: false, depthWrite: false });
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.mat); this.quad.frustumCulled = false;
     this.post = new THREE.Scene(); this.post.add(this.quad); this.pc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    this.mode = 'mono'; this.depthGain = 1; this.eyeGap = 1; this.scale = 1; this.kind = 'torii'; this.t = 0;
+    this.mode = 'mono'; this.depthGain = 1; this.eyeGap = 1; this.scale = 1; this.kind = 'torii'; this.t = 0; this.fwd = this.dx = this.dy = 0;
   }
   resize(devW, devH, Ws, Hs) {
     this.Ws = Ws; this.Hs = Hs; this.dw = devW; this.dh = devH;
@@ -73,13 +73,20 @@ export class Display {
     this.r.shadowMap.needsUpdate = true; this.world.update(this.t);
   }
   setCam(cam, e) {
-    const n = Math.min(1, e[2] * .1), f = windowFrustum(e, this.Ws, this.Hs, n);
-    cam.position.set(e[0], e[1], e[2]); cam.updateMatrixWorld();
-    cam.projectionMatrix.makePerspective(f.l, f.r, f.t, f.b, n, e[2] + this.world.far * 1.1);
+    const n = e[2] * .12, f = windowFrustum(e, this.Ws, this.Hs, n);
+    cam.position.set(e[0] + this.dx, e[1] + this.dy, e[2] - this.fwd); cam.updateMatrixWorld();
+    cam.projectionMatrix.makePerspective(f.l, f.r, f.t, f.b, n, e[2] + this.world.far * 1.1 + Math.max(0, -this.fwd));
     cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
   }
   /* head: 両目の中点、half: 中点から右目への向き、eye: 片目用のときに使う目 */
-  draw(head, half, eye, lens) {
+  /* fwd: 景色の中へ進む距離（cm）。景色は動かさず、目と窓を進める */
+  draw(head, half, eye, lens, fwd = 0) {
+    const w = this.world; this.fwd = Math.min(Math.max(fwd, -w.back), w.front); 
+    // 進むほど、目の通り道を鳥居の開口部の中央へ寄せる（梁や柱にぶつからないように）
+    const p = w.aim ? Math.min(Math.max(this.fwd / w.aim.at, 0), 1) : 0, q = p * p * (3 - 2 * p);
+    this.dx = w.aim ? (w.aim.x - head[0] * w.aim.keep) * q : 0; this.dy = w.aim ? (w.aim.y - head[1]) * q : 0;
+    w.win.position.set(this.dx, this.dy, -this.fwd);
+    if (this.scene.fog) { const o = Math.max(0, -this.fwd); this.scene.fog.near = w.fogNear + o; this.scene.fog.far = w.fogFar + o; }
     const g = this.depthGain, z = head[2], two = this.mode !== 'mono';
     this.r.info.reset();
     let k = 1;

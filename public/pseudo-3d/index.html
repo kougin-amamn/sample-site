@@ -54,6 +54,8 @@
       <fieldset>
         <legend>見え方</legend>
         <label>奥行きの強さ<input type="range" data-num="depth" min="0.5" max="2" step="0.05" /><output></output></label>
+        <label>近づくと進む<input type="range" data-num="walk" min="0" max="5" step="0.25" /><output></output></label>
+        <p class="small">0 にすると、本物の窓と同じ見え方になります（近づくほど広く見え、物は小さくなります）。</p>
         <label id="gapRow">左右の目の差<input type="range" data-num="eyeGap" min="0" max="2" step="0.05" /><output></output></label>
         <label>反応の速さ<input type="range" data-num="gain" min="0.4" max="3" step="0.1" /><output></output></label>
       </fieldset>
@@ -74,6 +76,7 @@
         <div class="row">
           <button id="goSize">画面の大きさ</button><button id="goDist">距離</button><button id="goFront">いまの位置を正面にする</button>
         </div>
+        <label class="chk"><input type="checkbox" id="glasses" />眼鏡をかけている</label>
         <p id="calNote" class="small"></p>
       </fieldset>
 
