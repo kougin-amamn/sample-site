@@ -94,12 +94,12 @@ export function buildScene(kind, Ws, Hs, S) {
       speckle(g, w, h, 30);
     }));
     mossTex.repeat.set(10, 10);
-    const wide = Ws + D * 1.6, moss = mesh(new THREE.PlaneGeometry(wide * 1.6, D * 1.35), std({ map: mossTex, bumpMap: mossTex, bumpScale: 3, roughness: 1 }), '苔');
-    moss.rotation.x = -Math.PI / 2; moss.position.set(0, floor, -D * 1.35 / 2);
+    const wide = Ws + D * 1.6, moss = mesh(new THREE.PlaneGeometry(wide * 1.6, D * 1.35 - fd), std({ map: mossTex, bumpMap: mossTex, bumpScale: 3, roughness: 1 }), '苔');
+    moss.rotation.x = -Math.PI / 2; moss.position.set(0, floor, -(D * 1.35 + fd) / 2); // 窓枠の底板と同じ高さなので、重ねると面がちらつく。枠の奥から始める
 
     /* 杉木立 */
-    const tall = Hs * 3.2 + D * .5, bark = keep(grainTex(420, .55)); bark.repeat.set(3, 2);
-    inst(new THREE.CylinderGeometry(.8, 1, 1, 14), std({ color: S.trees.color, map: bark, bumpMap: bark, bumpScale: 2.5, roughness: .95 }),
+    const tall = Hs * 3.2 + D * .5, bark = keep(grainTex(420, .4)); bark.repeat.set(3, 2);
+    inst(new THREE.CylinderGeometry(.8, 1, 1, 14), std({ color: S.trees.color, map: bark, roughness: .95 }),
       Array.from({ length: S.trees.count }, (_, i) => o => {
         const s = i % 2 ? 1 : -1, r = (.55 + rnd() * .7) * K, z = -(5 + rnd() * 39) * K;
         o.position.set(s * (gw / 2 + r + (.7 + rnd() * 16) * K), floor + tall / 2, z); o.scale.set(r, tall, r); o.rotation.y = rnd() * 6;
