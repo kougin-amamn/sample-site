@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>1画面に収める | タブレットUI</title>
+    <meta name="description" content="入りきらない分をタブや中のスクロールに切り替え、1画面に収める見本です。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="lib/tokens.css" />
+    <link rel="stylesheet" href="lib/components.css" />
+    <link rel="stylesheet" href="lib/layout.css" />
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/screen.css" />
+    <script type="module" src="js/screen.js"></script>
+  </head>
+  <body class="full">
+    <main class="app tui-frame" id="app">
+      <div class="app-in">
+        <header class="app-top">
+          <a class="tui-btn" data-kind="quiet" href="layout.html">戻る</a>
+          <h1 id="title">設備点検</h1>
+          <p id="how" role="status"></p>
+          <button class="tui-btn" id="open" type="button">収め方</button>
+        </header>
+        <div class="app-body" id="body"></div>
+        <footer class="app-foot">
+          <p id="done"></p>
+          <button class="tui-btn" id="prev" type="button">前の設備</button>
+          <button class="tui-btn" id="save" type="button" data-kind="primary">記録して次へ</button>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>

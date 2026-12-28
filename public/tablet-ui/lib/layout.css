@@ -17,3 +17,35 @@
   .tui-panes[data-layout="list-detail"] { grid-template-columns: minmax(18rem, 1fr) minmax(0, 2fr); }
   .tui-panes[data-layout="supporting"] { grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); }
 }
+
+/* ---- 1画面に収める（lib/fit.js） ---- */
+.tui-tabs { display: flex; flex: none; gap: 4px; border-block-end: 2px solid var(--ui-line); }
+.tui-tab {
+  flex: 1 1 0; min-inline-size: var(--ui-target-min); min-block-size: var(--ui-target-min); padding: 4px 6px;
+  border: 0; border-block-end: 5px solid transparent; border-radius: 8px 8px 0 0; background: transparent; color: var(--ui-text);
+  font: inherit; font-weight: 700; line-height: 1.25; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.tui-tab[aria-selected="true"] { border-block-end-color: var(--ui-accent); background: var(--ui-selected); }
+.tui-tab:active { background: var(--ui-sunken); }
+.tui-tab:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: -3px; }
+.tui-tab-mark:not(:empty) { margin-inline-start: 6px; color: var(--ui-ok); font-size: .875rem; white-space: nowrap; }
+
+.tui-screen { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 0 var(--ui-gap-group); block-size: 100%; min-block-size: 0; }
+.tui-screen-pane { display: flex; flex-direction: column; gap: 12px; min-inline-size: 0; min-block-size: 0; padding: var(--ui-padding); border-radius: var(--ui-radius); background: var(--ui-surface); }
+.tui-screen-pane[role="tabpanel"] { border-start-start-radius: 0; border-start-end-radius: 0; }
+.tui-fit { display: flex; flex-direction: column; flex: 1 1 0; gap: 12px; min-block-size: 0; }
+.tui-scroll { position: relative; display: flex; flex: 1 1 0; min-block-size: 0; }
+/* 外側へ広げてから同じだけ内側に戻し、フォーカスの枠が切れないようにする */
+.tui-scroll-inner { position: relative; flex: 1 1 0; min-inline-size: 0; overflow: hidden auto; overscroll-behavior: contain; margin: -6px; padding: 6px; }
+.tui-scroll::before, .tui-scroll::after {
+  content: ""; position: absolute; z-index: 1; inset-inline: -6px; block-size: 28px; pointer-events: none; opacity: 0;
+}
+.tui-scroll::before { inset-block-start: -6px; border-block-start: 2px solid var(--ui-line); background: linear-gradient(var(--ui-surface), transparent); }
+.tui-scroll::after { inset-block-end: -6px; border-block-end: 2px solid var(--ui-line); background: linear-gradient(transparent, var(--ui-surface)); }
+.tui-scroll[data-above]::before, .tui-scroll[data-below]::after { opacity: 1; }
+.tui-fit-section + .tui-fit-section { margin-block-start: var(--ui-gap-group); }
+.tui-fit[data-mode="tabs"] .tui-fit-section { margin-block-start: 0; }
+.tui-fit-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tui-pager { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tui-pager .tui-btn { padding-inline: 14px; }
+.tui-pager span { white-space: nowrap; }

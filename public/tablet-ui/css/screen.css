@@ -1,0 +1,32 @@
+/* 1画面の見本だけの外枠 */
+.full { overflow: hidden; }
+.app { position: fixed; inset-block-start: var(--tui-view-top, 0px); inset-inline: 0; block-size: var(--tui-view-height, 100dvh); margin: auto; inset-block-end: auto; background: var(--ui-bg); }
+.app[data-sized] { outline: 3px solid var(--ui-text); }
+.app-in { box-sizing: border-box; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; block-size: 100%;
+  padding: max(8px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+.app-top, .app-foot { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.app-top h1 { margin: 0; font-size: 1.25rem; white-space: nowrap; }
+.app-top .tui-btn { min-block-size: var(--ui-target-min); }
+.app-top p { flex: 1; margin: 0; min-width: 0; color: var(--ui-text-sub); font-size: .9375rem; line-height: 1.35; text-align: end; }
+.app-foot p { flex: 1; margin: 0; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.app-body { min-height: 0; }
+.now { flex: none; margin: 0; font-size: 1.25rem; font-weight: 900; line-height: 1.35; }
+.now small { margin-inline-start: 10px; color: var(--ui-text-sub); font-size: .9375rem; font-weight: 400; }
+.tui-screen-pane .items li button { min-height: 64px; }
+.tui-screen-pane textarea.tui-input { min-block-size: 72px; }
+.full .tui-toast { inset-block-end: 96px; }
+.dialog-body { display: grid; gap: 20px; max-block-size: 60dvh; overflow: auto; margin: 0 -6px; padding: 6px; }
+/* 狭い画面では、説明を収め方の画面にゆずる */
+@container tui-frame (max-width: 599.98px) {
+  .app-top p { display: none; }
+  .app-top h1 { flex: 1; }
+  .app-foot { gap: 8px; }
+  .app-foot .tui-btn { padding-inline: 14px; }
+}
+/* キーボードが出ている間は、入力する場所を優先する */
+.app[data-typing] .app-top { display: none; }
+.app[data-typing] .app-in { grid-template-rows: minmax(0, 1fr) auto; }
+@media (max-height: 319.98px) {
+  .full:not(:has(.app[data-typing])) { overflow: auto; }
+  .full .app:not([data-typing]) { position: static; block-size: 30rem; }
+}

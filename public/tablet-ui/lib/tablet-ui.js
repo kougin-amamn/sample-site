@@ -7,5 +7,7 @@ export { bindConditional } from './conditional-field.js';
 export { createDependentChoice } from './dependent-choice.js';
 export { createSearchChoice, normalize } from './search-choice.js';
 export { fluidSize } from './fluid.js';
+export { createTabs } from './tabs.js';
+export { createFitList, createFitPanel, createFitScreen, createScrollBox, followViewport } from './fit.js';
 export { createHistory } from './history.js';
 export { renderReview, toast, runBusy, confirmDialog } from './feedback.js';
